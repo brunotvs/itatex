@@ -34,27 +34,32 @@
 \newcommand{\DocumentType}{\relax}
 \newcommand{\AuthorGender}{\relax}
 \newcommand{\CoverType}{\relax}
+\newcommand{\ClassificationType}{\relax}
 \newcounter{whileloop} \setcounter{whileloop}{0}
 \newcommand{\@i}{whileloop}
 
 \DeclareOption{tg}{%
 	\renewcommand{\DocumentType}{tg}%
 	\renewcommand{\CoverType}{tg}%
+	\renewcommand{\ClassificationType}{TC}
 }
 
 \DeclareOption{msc}{%
 	\renewcommand{\DocumentType}{msc}%
 	\renewcommand{\CoverType}{thesis}%
+	\renewcommand{\ClassificationType}{DM}
 }
 
 \DeclareOption{dsc}{%
 	\renewcommand{\DocumentType}{dsc}%
 	\renewcommand{\CoverType}{thesis}%
+	\renewcommand{\ClassificationType}{TD}
 }
 
 \DeclareOption{msp}{%
 	\renewcommand{\DocumentType}{msp}%
 	\renewcommand{\CoverType}{thesis}%
+	\renewcommand{\ClassificationType}{DM}
 }
 
 
@@ -71,22 +76,47 @@
 	\renewcommand{\AuthorGender}{female}%
 }
 
+\newcommand{\itatex@secrecylevel@ostensive}{~\ ~}
+\newcommand{\itatex@secrecylevel@reserved}{~\ ~}
+\newcommand{\itatex@secrecylevel@secret}{~\ ~}
+\DeclareOption{ostensive}{%
+	\renewcommand{\itatex@secrecylevel@ostensive}{~X~}
+	\renewcommand{\itatex@secrecylevel@reserved}{~\ ~}
+	\renewcommand{\itatex@secrecylevel@secret}{~\ ~}
+}
+\DeclareOption{reserved}{%
+	\renewcommand{\itatex@secrecylevel@ostensive}{~\ ~}
+	\renewcommand{\itatex@secrecylevel@reserved}{~X~}
+	\renewcommand{\itatex@secrecylevel@secret}{~\ ~}
+}
+\DeclareOption{secret}{%
+	\renewcommand{\itatex@secrecylevel@ostensive}{~\ ~}
+	\renewcommand{\itatex@secrecylevel@reserved}{~\ ~}
+	\renewcommand{\itatex@secrecylevel@secret}{~X~}
+}
+
+
+
 \DeclareOption*{%
 	\PassOptionsToClass{\CurrentOption}{book}
 }
 
-\ExecuteOptions{msc,female,twoside,openright}
+\ExecuteOptions{msc,female,ostensive}
 \ProcessOptions\relax
 
-\LoadClass{book}
+\LoadClass[a4paper,12pt]{book}
+
 \RequirePackage{ifthen}
 \RequirePackage{calc}
 \RequirePackage{setspace}
 \RequirePackage{lastpage}
 \RequirePackage{bookmark}
 \RequirePackage{graphicx}
+\RequirePackage{babel}
+\RequirePackage{mfirstuc}
 
-\InputIfFileExists{texts/pt-br.tex}{}{}
+\InputIfFileExists{texts/pt-br.def}{}{}
+\InputIfFileExists{texts/eng.def}{}{}
 
 \InputIfFileExists{coverpages/\CoverType.tex}{}{}
 \InputIfFileExists{coverpages/cip.tex}{}{}
@@ -133,6 +163,16 @@
 \newcommand{\workcourse}[1]{%
 	\renewcommand{\@workcourse}{#1}
 }
+
+\newcommand{\workareabr}[1]{%
+	\renewcommand{\@workareabr}{#1}
+}
+\newcommand{\@workareabr}{\empty}
+
+\newcommand{\workcoursebr}[1]{%
+	\renewcommand{\@workcoursebr}{#1}
+}
+\newcommand{\@workcoursebr}{\empty}
 
 \newcommand{\author@a}{\empty}
 \newcommand{\defauthor@a}{%
@@ -399,10 +439,29 @@
 	}
 }
 
+\newcommand{\abstract}[2]{
+	\expandafter\def\csname abstract@#1\endcsname{#2}
+}
+
+\newcommand{\printabstract}{%
+	\begin{otherlanguage}{brazilian}%
+		\chapter*{\abstractname}%
+		\abstract@brazilian%
+	\end{otherlanguage}%
+
+	\begin{otherlanguage}{english}%
+		\chapter*{\abstractname}%
+		\abstract@english%
+	\end{otherlanguage}%
+}
 
 \newcommand{\keywords}[1]{\renewcommand{\@keywords}{#1}}
 
 \newcommand{\@keywords}{\@empty}
+
+\newcommand{\regkeywords}[1]{\renewcommand{\@regkeywords}{#1}}
+
+\newcommand{\@regkeywords}{\@empty}
 
 \AtBeginDocument{%
 	\@ifpackageloaded{biblatex}{%
@@ -417,16 +476,123 @@
 		}
 	}{}
 
-	\@ifpackagewith{babel}{english}{%
-		\makeatletter
-		\InputIfFileExists{texts/eng.babel}{}{}
-		\makeatother
-	}{}
-
 	\defauthor@a \defa@o
 	\RequirePackage{datetime2}
 	\DTMsetup{useregional}
 	\newcommand{\itatex@date}{\DTMdate{\@date}}
 	\DTMsavedate{itatexdate}{\@date}
 	\newcommand{\date@year}{\DTMfetchyear{itatexdate}}
+}
+
+\newcommand{\registerdate}[1]{
+	\renewcommand{\registerdate@date}{\DTMdate{#1}}
+}
+\newcommand{\registerdate@date}{\empty}
+
+\newcommand{\registernumber}[1]{
+	\renewcommand{\registernumber@number}{#1}
+}
+\newcommand{\registernumber@number}{\empty}
+
+\newcommand{\makeregisterpage}{%
+	\singlespacing
+	\footnotesize
+	\setlength{\baselineskip}{0.1\baselineskip}
+	\setlength{\linewidth}{15cm}
+	\setlength{\parskip}{.1em}
+	\setlength{\extrarowheight}{2pt}
+	\setlength{\tabcolsep}{0pt}
+	\thispagestyle{empty}
+	\selectlanguage{brazilian}
+	\DTMsetstyle{ddmmyyyy}
+	\DTMsetup{datesep={/}}
+	\begin{titlepage}
+		\centering
+		\begin{tabular}{|
+				p{4.5cm}|
+				*3{p{3.5cm}|}
+			}
+			\hline
+			\multicolumn{4}{|c|}{}                                                                                       \\
+			\multicolumn{4}{|c|}{\normalsize\MakeUppercase{Folha de registro do documento}}                              \\
+			\multicolumn{4}{|c|}{}                                                                                       \\
+			\hline
+
+			$^{1.}$~{\scriptsize{}CLASSIFICAÇÃO/TIPO} &
+			$^{2.}$~{\scriptsize{}DATA}               &
+			$^{3.}$~{\scriptsize{}DOCUMENTO Nº}       &
+			$^{4.}$~{\scriptsize{}Nº DE PÁGINAS}                                                                         \\
+
+			\centering\ClassificationType             &
+			\centering\registerdate@date              &
+			\centering\registernumber@number          &
+			\centering\pageref{itatex:DocumentEnd}                                          \tabularnewline
+			\hline
+
+			\multicolumn{4}{|l|}{$^{5.}$ \scriptsize TÍTULO E SUBTÍTULO:}                                                \\
+			\multicolumn{4}{|p{15cm}|}{\foreignlanguage{\document@language}{\bfseries\@title}}                           \\
+			\hline
+
+			\multicolumn{4}{|l|}{$^{6.}$~\scriptsize\MakeUppercase{\author@a}:}                                          \\
+			\multicolumn{4}{|l|}{\bfseries\@authors}                                                                     \\
+			\hline
+
+
+			\multicolumn{4}{|l|}{$^{7.}$~\scriptsize \MakeUppercase{instituição(ões)/órgão(s) interno(s)/divisão(ões)}:} \\
+			\multicolumn{4}{|l|}{\bfseries\ITA~--~ITA}                                                                   \\
+			\hline
+
+			\multicolumn{4}{|l|}{$^{8.}$~\scriptsize\MakeUppercase{palavras-chave sugeridas pel\a@o{} \author@a}:}       \\
+			\multicolumn{4}{|l|}{\begin{regkwords}\@keywords\end{regkwords}}                                             \\
+			\hline
+
+			\multicolumn{4}{|l|}{$^{9.}$~\scriptsize\MakeUppercase{palavras-chave resultantes de indexação}:}            \\
+			\multicolumn{4}{|l|}{\begin{regkwords}\@regkeywords\end{regkwords}}                                          \\
+			\hline
+
+			\multicolumn{4}{|p{15cm}|}{$^{10.}$~{\scriptsize\MakeUppercase{apresentação}:}\hfill
+				(\document@presentation@national)~\textbf{Nacional}\hspace{3ex}
+				(\document@presentation@international)~\textbf{Internacional}\hspace{1ex}}                          \\
+			\multicolumn{4}{|p{15cm}|}{%
+				ITA, São José dos Campos. Curso de \capitalisewords{\course}. Programa de Pós-Graduação
+				em \@workcoursebr. Área de \@workareabr.
+				Orientador: \adv@name. Defesa em \DTMdate{\@date}. Publicada em \date@year.
+			}                      \\
+			\hline
+
+			\multicolumn{4}{|l|}{$^{11.}$ \scriptsize RESUMO:}                                                           \\
+			\multicolumn{4}{|p{15cm}|}{
+				\csname abstract@\document@language \endcsname
+			}                                                               \\
+			\hline
+
+			\multicolumn{4}{|l|}{$^{12.}$~\scriptsize GRAU DE SIGILO:}                                                   \\
+			\multicolumn{4}{|c|}{}                                                                                       \\
+			\multicolumn{4}{|c|}{
+				(\itatex@secrecylevel@ostensive) \textbf{OSTENSIVO} \hspace{2.0cm}
+				(\itatex@secrecylevel@reserved) \textbf{RESERVADO} \hspace{2.0cm}
+				(\itatex@secrecylevel@secret) \textbf{SECRETO}
+			}                                           \\
+			\multicolumn{4}{|c|}{}                                                                                       \\
+			\hline
+		\end{tabular}
+	\end{titlepage}
+}
+
+\AtEndDocument{%
+	\label{itatex:DocumentEnd}
+	\edef\document@language{\languagename}
+	\iflanguage{brazilian}{
+		\newcommand{\document@presentation@national}{~X~}
+		\newcommand{\document@presentation@international}{~\ ~}
+	}{
+		\newcommand{\document@presentation@national}{~\ ~}
+		\newcommand{\document@presentation@international}{~X~}
+	}
+
+	\cleardoublepage
+	\ifthenelse{\NOT\(\equal{\DocumentType}{quali}\)}{
+		\pdfbookmark[0]{Folha de Registro do Documento}{Folha de Registro do Documento}
+		\makeregisterpage
+	}{}
 }
