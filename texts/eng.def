@@ -40,11 +40,10 @@
 	\def\author@m@p{authors}%
 	\def\author@f@s{author}%
 	\def\author@f@p{authors}%
-	\def\a@o@m@s{o}%
-	\def\a@o@m@p{os}%
-	\def\a@o@f@s{a}%
-	\def\a@o@f@p{as}%
-	\def\a@o{the}%
+	\def\a@o@m@s{the}%
+	\def\a@o@m@p{the}%
+	\def\a@o@f@s{the}%
+	\def\a@o@f@p{the}%
 	%
 	% --- Library & CIP Strings ---
 	\def\ciphead{Cataloging-in-Publication Data\\ Documentation and Information Division}%
@@ -137,9 +136,6 @@
 	\def\latotitletext{\expandafter\MakeUppercase\worklevel{} presented to the \ITA, in partial fulfillment of the requirements for the degree of \expandafter\MakeUppercase\authortitle{} of Science in the Program of \@workcourse, Field \@workarea.}%
 	\def\strictotitletext{\expandafter\MakeUppercase\worklevel{} presented to the \ITA, in partial fulfillment of the requirements for the degree of \expandafter\MakeUppercase\authortitle{} of Engineering of the Professional Master's Course in \@workcourse.}%
 	\def\aprovedtext{\expandafter\MakeUppercase\worklevel{} approved in its final version by the signatories below:}%
-	%
-	% --- Grammar Logic Macros ---
-	\def\defa@o{\def\a@o{the}}%
 	%
 	% --- Counter-based Logic Macros ---
 	\def\@advname{\ifnum\value{c@adv}=1 Advisor\else Advisors\fi}%

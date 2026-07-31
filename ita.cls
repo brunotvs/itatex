@@ -115,6 +115,7 @@
 \RequirePackage{babel}
 \RequirePackage{mfirstuc}
 
+\InputIfFileExists{texts/default.def}{}{}
 \InputIfFileExists{texts/pt-br.def}{}{}
 \InputIfFileExists{texts/eng.def}{}{}
 
@@ -193,6 +194,15 @@
 		}
 	}
 }
+
+\def\defa@o{%
+	\ifdefstring{\AuthorGender}{male}{%
+		\ifnum\value{c@author}=1 \def\a@o{\a@o@m@s}\else \def\a@o{\a@o@m@p}\fi
+	}{%
+		\ifnum\value{c@author}=1 \def\a@o{\a@o@f@s}\else \def\a@o{\a@o@f@p}\fi
+	}%
+}%
+%
 
 \renewcommand{\author}[2][\empty]{%
 	\def\author@name{#2}
@@ -503,80 +513,82 @@
 	\setlength{\extrarowheight}{2pt}
 	\setlength{\tabcolsep}{0pt}
 	\thispagestyle{empty}
-	\selectlanguage{brazilian}
 	\DTMsetstyle{ddmmyyyy}
 	\DTMsetup{datesep={/}}
-	\begin{titlepage}
-		\centering
-		\begin{tabular}{|
-				p{4.5cm}|
-				*3{p{3.5cm}|}
-			}
-			\hline
-			\multicolumn{4}{|c|}{}                                                                                       \\
-			\multicolumn{4}{|c|}{\normalsize\MakeUppercase{Folha de registro do documento}}                              \\
-			\multicolumn{4}{|c|}{}                                                                                       \\
-			\hline
+	\begin{otherlanguage}{brazilian}
 
-			$^{1.}$~{\scriptsize{}CLASSIFICAÇÃO/TIPO} &
-			$^{2.}$~{\scriptsize{}DATA}               &
-			$^{3.}$~{\scriptsize{}DOCUMENTO Nº}       &
-			$^{4.}$~{\scriptsize{}Nº DE PÁGINAS}                                                                         \\
+		\begin{titlepage}
+			\centering
+			\begin{tabular}{|
+					p{4.5cm}|
+					*3{p{3.5cm}|}
+				}
+				\hline
+				\multicolumn{4}{|c|}{}                                                                                       \\
+				\multicolumn{4}{|c|}{\normalsize\MakeUppercase{Folha de registro do documento}}                              \\
+				\multicolumn{4}{|c|}{}                                                                                       \\
+				\hline
 
-			\centering\ClassificationType             &
-			\centering\registerdate@date              &
-			\centering\registernumber@number          &
-			\centering\pageref{itatex:DocumentEnd}                                          \tabularnewline
-			\hline
+				$^{1.}$~{\scriptsize{}CLASSIFICAÇÃO/TIPO} &
+				$^{2.}$~{\scriptsize{}DATA}               &
+				$^{3.}$~{\scriptsize{}DOCUMENTO Nº}       &
+				$^{4.}$~{\scriptsize{}Nº DE PÁGINAS}                                                                         \\
 
-			\multicolumn{4}{|l|}{$^{5.}$ \scriptsize TÍTULO E SUBTÍTULO:}                                                \\
-			\multicolumn{4}{|p{15cm}|}{\foreignlanguage{\document@language}{\bfseries\@title}}                           \\
-			\hline
+				\centering\ClassificationType             &
+				\centering\registerdate@date              &
+				\centering\registernumber@number          &
+				\centering\pageref{itatex:DocumentEnd}                                          \tabularnewline
+				\hline
 
-			\multicolumn{4}{|l|}{$^{6.}$~\scriptsize\MakeUppercase{\author@a}:}                                          \\
-			\multicolumn{4}{|l|}{\bfseries\@authors}                                                                     \\
-			\hline
+				\multicolumn{4}{|l|}{$^{5.}$ \scriptsize TÍTULO E SUBTÍTULO:}                                                \\
+				\multicolumn{4}{|p{15cm}|}{\foreignlanguage{\document@language}{\bfseries\@title}}                           \\
+				\hline
+
+				\multicolumn{4}{|l|}{$^{6.}$~\scriptsize\MakeUppercase{\author@a}:}                                          \\
+				\multicolumn{4}{|l|}{\bfseries\@authors}                                                                     \\
+				\hline
 
 
-			\multicolumn{4}{|l|}{$^{7.}$~\scriptsize \MakeUppercase{instituição(ões)/órgão(s) interno(s)/divisão(ões)}:} \\
-			\multicolumn{4}{|l|}{\bfseries\ITA~--~ITA}                                                                   \\
-			\hline
+				\multicolumn{4}{|l|}{$^{7.}$~\scriptsize \MakeUppercase{instituição(ões)/órgão(s) interno(s)/divisão(ões)}:} \\
+				\multicolumn{4}{|l|}{\bfseries\ITA~--~ITA}                                                                   \\
+				\hline
 
-			\multicolumn{4}{|l|}{$^{8.}$~\scriptsize\MakeUppercase{palavras-chave sugeridas pel\a@o{} \author@a}:}       \\
-			\multicolumn{4}{|l|}{\begin{regkwords}\@keywords\end{regkwords}}                                             \\
-			\hline
+				\multicolumn{4}{|l|}{$^{8.}$~\scriptsize\MakeUppercase{palavras-chave sugeridas pel\a@o{} \author@a}:}       \\
+				\multicolumn{4}{|l|}{\begin{regkwords}\@keywords\end{regkwords}}                                             \\
+				\hline
 
-			\multicolumn{4}{|l|}{$^{9.}$~\scriptsize\MakeUppercase{palavras-chave resultantes de indexação}:}            \\
-			\multicolumn{4}{|l|}{\begin{regkwords}\@regkeywords\end{regkwords}}                                          \\
-			\hline
+				\multicolumn{4}{|l|}{$^{9.}$~\scriptsize\MakeUppercase{palavras-chave resultantes de indexação}:}            \\
+				\multicolumn{4}{|l|}{\begin{regkwords}\@regkeywords\end{regkwords}}                                          \\
+				\hline
 
-			\multicolumn{4}{|p{15cm}|}{$^{10.}$~{\scriptsize\MakeUppercase{apresentação}:}\hfill
-				(\document@presentation@national)~\textbf{Nacional}\hspace{3ex}
-				(\document@presentation@international)~\textbf{Internacional}\hspace{1ex}}                          \\
-			\multicolumn{4}{|p{15cm}|}{%
-				ITA, São José dos Campos. Curso de \capitalisewords{\course}. Programa de Pós-Graduação
-				em \@workcoursebr. Área de \@workareabr.
-				Orientador: \adv@name. Defesa em \DTMdate{\@date}. Publicada em \date@year.
-			}                      \\
-			\hline
+				\multicolumn{4}{|p{15cm}|}{$^{10.}$~{\scriptsize\MakeUppercase{apresentação}:}\hfill
+					(\document@presentation@national)~\textbf{Nacional}\hspace{3ex}
+					(\document@presentation@international)~\textbf{Internacional}\hspace{1ex}}                          \\
+				\multicolumn{4}{|p{15cm}|}{%
+					ITA, São José dos Campos. Curso de \capitalisewords{\course}. Programa de Pós-Graduação
+					em \@workcoursebr. Área de \@workareabr.
+					Orientador: \adv@name. Defesa em \DTMdate{\@date}. Publicada em \date@year.
+				}                      \\
+				\hline
 
-			\multicolumn{4}{|l|}{$^{11.}$ \scriptsize RESUMO:}                                                           \\
-			\multicolumn{4}{|p{15cm}|}{
-				\csname abstract@\document@language \endcsname
-			}                                                               \\
-			\hline
+				\multicolumn{4}{|l|}{$^{11.}$ \scriptsize RESUMO:}                                                           \\
+				\multicolumn{4}{|p{15cm}|}{
+					\csname abstract@\document@language \endcsname
+				}                                                               \\
+				\hline
 
-			\multicolumn{4}{|l|}{$^{12.}$~\scriptsize GRAU DE SIGILO:}                                                   \\
-			\multicolumn{4}{|c|}{}                                                                                       \\
-			\multicolumn{4}{|c|}{
-				(\itatex@secrecylevel@ostensive) \textbf{OSTENSIVO} \hspace{2.0cm}
-				(\itatex@secrecylevel@reserved) \textbf{RESERVADO} \hspace{2.0cm}
-				(\itatex@secrecylevel@secret) \textbf{SECRETO}
-			}                                           \\
-			\multicolumn{4}{|c|}{}                                                                                       \\
-			\hline
-		\end{tabular}
-	\end{titlepage}
+				\multicolumn{4}{|l|}{$^{12.}$~\scriptsize GRAU DE SIGILO:}                                                   \\
+				\multicolumn{4}{|c|}{}                                                                                       \\
+				\multicolumn{4}{|c|}{
+					(\itatex@secrecylevel@ostensive) \textbf{OSTENSIVO} \hspace{2.0cm}
+					(\itatex@secrecylevel@reserved) \textbf{RESERVADO} \hspace{2.0cm}
+					(\itatex@secrecylevel@secret) \textbf{SECRETO}
+				}                                           \\
+				\multicolumn{4}{|c|}{}                                                                                       \\
+				\hline
+			\end{tabular}
+		\end{titlepage}
+	\end{otherlanguage}
 }
 
 \AtEndDocument{%
