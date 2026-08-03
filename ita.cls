@@ -554,7 +554,7 @@
 				\hline
 
 				\multicolumn{4}{|l|}{$^{8.}$~\scriptsize\MakeUppercase{palavras-chave sugeridas pel\a@o{} \author@a}:}       \\
-				\multicolumn{4}{|l|}{\begin{regkwords}\@keywords\end{regkwords}}                                             \\
+				\multicolumn{4}{|p{15cm}|}{\begin{regkwords}\@keywords\end{regkwords}}                                       \\
 				\hline
 
 				\multicolumn{4}{|l|}{$^{9.}$~\scriptsize\MakeUppercase{palavras-chave resultantes de indexação}:}            \\
