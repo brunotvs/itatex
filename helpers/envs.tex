@@ -1,3 +1,4 @@
+% Ltex: enabled=false
 \ProvidesFile{envs.tex}
 
 \newenvironment{membs}{%
@@ -61,7 +62,7 @@
 	\let\tmp@and\and
 	\renewcommand{\and}{%
 		\unskip%
-		,\space
+		;\space
 	}
 }{%
 	\let\and\temp@and

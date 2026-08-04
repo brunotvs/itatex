@@ -494,10 +494,12 @@
 	\newcommand{\date@year}{\DTMfetchyear{itatexdate}}
 }
 
-\newcommand{\registerdate}[1]{
-	\renewcommand{\registerdate@date}{\DTMdate{#1}}
+\newcommand{\registerdate}[1]{%
+	\def\@registerdate{#1}
 }
-\newcommand{\registerdate@date}{\empty}
+\newcommand{\@printregisterdate}{%
+	\@registerdate
+}
 
 \newcommand{\registernumber}[1]{
 	\renewcommand{\registernumber@number}{#1}
@@ -513,7 +515,6 @@
 	\setlength{\extrarowheight}{2pt}
 	\setlength{\tabcolsep}{0pt}
 	\thispagestyle{empty}
-	\DTMsetstyle{ddmmyyyy}
 	\DTMsetup{datesep={/}}
 	\begin{otherlanguage}{brazilian}
 
@@ -521,7 +522,9 @@
 			\centering
 			\begin{tabular}{|
 					p{4.5cm}|
-					*3{p{3.5cm}|}
+					p{3.3cm}|
+					p{4.2cm}|
+					p{3cm}|
 				}
 				\hline
 				\multicolumn{4}{|c|}{}                                                                                       \\
@@ -535,7 +538,7 @@
 				$^{4.}$~{\scriptsize{}Nº DE PÁGINAS}                                                                         \\
 
 				\centering\ClassificationType             &
-				\centering\registerdate@date              &
+				\centering\@printregisterdate             &
 				\centering\registernumber@number          &
 				\centering\pageref{itatex:DocumentEnd}                                          \tabularnewline
 				\hline
@@ -554,11 +557,11 @@
 				\hline
 
 				\multicolumn{4}{|l|}{$^{8.}$~\scriptsize\MakeUppercase{palavras-chave sugeridas pel\a@o{} \author@a}:}       \\
-				\multicolumn{4}{|p{15cm}|}{\begin{regkwords}\@keywords\end{regkwords}}                                       \\
+				\multicolumn{4}{|p{15cm}|}{\begin{regkwords}\foreignlanguage{\document@language}{\@keywords}\end{regkwords}} \\
 				\hline
 
 				\multicolumn{4}{|l|}{$^{9.}$~\scriptsize\MakeUppercase{palavras-chave resultantes de indexação}:}            \\
-				\multicolumn{4}{|l|}{\begin{regkwords}\@regkeywords\end{regkwords}}                                          \\
+				\multicolumn{4}{|p{15cm}|}{\begin{regkwords}\@regkeywords\end{regkwords}}                                    \\
 				\hline
 
 				\multicolumn{4}{|p{15cm}|}{$^{10.}$~{\scriptsize\MakeUppercase{apresentação}:}\hfill
@@ -567,7 +570,8 @@
 				\multicolumn{4}{|p{15cm}|}{%
 					ITA, São José dos Campos. Curso de \capitalisewords{\course}. Programa de Pós-Graduação
 					em \@workcoursebr. Área de \@workareabr.
-					Orientador: \adv@name. Defesa em \DTMdate{\@date}. Publicada em \date@year.
+					Orientador: \adv@name. Defesa em {\DTMsetstyle{ddmmyyyy}\DTMdate{\@date}}.
+					Publicada em \date@year.
 				}                      \\
 				\hline
 
