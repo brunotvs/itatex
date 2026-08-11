@@ -570,9 +570,9 @@
 				\multicolumn{4}{|p{15cm}|}{%
 					ITA, São José dos Campos. Curso de \capitalisewords{\course}. Programa de Pós-Graduação
 					em \@workcoursebr. Área de \@workareabr.
-					Orientador: \adv@name. Defesa em {\DTMsetstyle{ddmmyyyy}\DTMdate{\@date}}.
+					Orientador:~\adv@prof\ \adv@title\ \adv@name. Defesa em {\DTMsetstyle{ddmmyyyy}\DTMdate{\@date}}.
 					Publicada em \date@year.
-				}                      \\
+				}            \\
 				\hline
 
 				\multicolumn{4}{|l|}{$^{11.}$ \scriptsize RESUMO:}                                                           \\
