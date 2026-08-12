@@ -114,6 +114,20 @@
 \RequirePackage{graphicx}
 \RequirePackage{babel}
 \RequirePackage{mfirstuc}
+\RequirePackage{fancyhdr}
+
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\renewcommand{\headrulewidth}{0pt}
+	\ifthenelse{\boolean{@twoside}}{%
+		\fancyhead[RO, LE]{\thepage}
+		\fancyhead[LO, RE]{\empty}
+
+	}{%
+		\fancyhead[L]{\empty}
+		\fancyhead[R]{\thepage}
+	}
+}
 
 \InputIfFileExists{texts/default.def}{}{}
 \InputIfFileExists{texts/pt-br.def}{}{}
@@ -492,6 +506,7 @@
 	\newcommand{\itatex@date}{\DTMdate{\@date}}
 	\DTMsavedate{itatexdate}{\@date}
 	\newcommand{\date@year}{\DTMfetchyear{itatexdate}}
+	\pagestyle{plain}
 }
 
 \newcommand{\registerdate}[1]{%
