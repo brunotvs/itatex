@@ -269,13 +269,13 @@
 
 \newcommand{\address}[1]{%
 	\renewcommand{\@address}{#1}%
-	\@addadres{#1}
+	\@addaddress{#1}
 }
 
 \newcommand{\@address}{\@empty}
 
 \newcounter{c@address} \setcounter{c@address}{0}
-\newcommand{\@addadres}[1]{%
+\newcommand{\@addaddress}[1]{%
 	\stepcounter{c@address}%
 	\expandafter\def\csname @address\Roman{c@address}\endcsname{#1}%
 }
