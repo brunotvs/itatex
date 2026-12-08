@@ -1,0 +1,107 @@
+\ProvidesFile{pt-br.def}[2026/07/31 Portuguese (Brazil) localization for ITA class]
+\addto\captionsbrazilian{%
+	\def\@ENG{Graduação}
+	%
+	\def\ENG@AER{Engenharia Aeronáutica}
+	\def\ENG@AER@@{\empty}
+	%
+	\def\ENG@ELE{Engenharia Eletrônica}
+	\def\ENG@ELE@@{\empty}
+	%
+	\def\ENG@MEC{Engenharia Mecânica-Aeronáutica}
+	\def\ENG@MEC@@{\empty}
+	%
+	\def\ENG@INFRA{Engenharia Civil-Aeronáutica}
+	\def\ENG@INFRA@@{\empty}
+	%
+	\def\ENG@COMP{Engenharia de Computação}
+	\def\ENG@COMP@@{\empty}
+	%
+	\def\ENG@AESP{Engenharia Aeroespacial}
+	\def\ENG@AESP@@{\empty}
+	%
+	\def\ENG@ENE{Engenharia de Energia}
+	\def\ENG@ENE@@{\empty}
+	%
+	\def\ENG@SIS{Engenharia de Sistemas}
+	\def\ENG@SIS@@{\empty}
+	%
+	\def\@PG{Programa de Pós-Graduação}
+	%
+	\def\PG@EAM{Engenharia Aeronáutica e Mecânica}
+	\def\PG@EAM@1{Projeto Aeronáutico, Estruturas e Sistemas Aeroespaciais}
+	\def\PG@EAM@2{Propulsão Aeroespacial e Energia}
+	\def\PG@EAM@3{Materiais, Manufatura e Automação}
+	%
+	\def\PG@EEC{Engenharia Eletrônica e Computação}
+	\def\PG@EEC@D{Dispositivos e Sistemas Eletrônicos}
+	\def\PG@EEC@I{Informática}
+	\def\PG@EEC@M{Microondas e Optoeletrônica}
+	\def\PG@EEC@S{Sistemas e Controle}
+	\def\PG@EEC@T{Telecomunicações}
+	%
+	\def\PG@FIS{Física}
+	\def\PG@FIS@N{Física Nuclear}
+	\def\PG@FIS@A{Física Atômica e Molecular}
+	\def\PG@FIS@P{Física de Plasmas}
+	\def\PG@FIS@C{Dinâmica Não Linear e Sistemas Complexos}
+	%
+	\def\PG@EIA{Engenharia de Infraestrutura Aeronáutica}
+	\def\PG@EIA@I{Infraestrutura Aeroportuária}
+	\def\PG@EIA@T{Transporte Aéreo e Aeroportos}
+	%
+	\def\PG@CTE{Ciências e Tecnologias Espaciais}
+	\def\PG@CTE@F{Física e Matemática Aplicadas}
+	\def\PG@CTE@Q{Química dos Materiais}
+	\def\PG@CTE@P{Propulsão Espacial e Hipersônica}
+	\def\PG@CTE@S{Sensores e Atuadores Espaciais}
+	\def\PG@CTE@E{Sistemas Espaciais, Ensaios e Lançamentos}
+	\def\PG@CTE@G{Gestão Tecnológica}
+	%
+	\def\PG@PO{Pesquisa Operacional}
+	\def\PG@PO@@{\empty}
+	%
+	\def\@MP{Curso de Mestrado Profissional}
+	%
+	\def\MP@Safety{Segurança de Aviação e Aeronavegabilidade Continuada}
+	\def\MP@Safety@T{Tecnologia Aeronáutica e Segurança de Sistemas Aeronáuticos}
+	\def\MP@Safety@S{Sistemas de Gestão de Segurança de Aviação}
+	%
+	\def\MP@AER{Engenharia Aeronáutica}
+	\def\MP@AER@@{\empty}
+	%
+	\def\MP@AER{Engenharia Aeronáutica}
+	\def\MP@AER@@{\empty}
+	%
+	\def\MP@COMP{Computação de Missão Crítica}
+	\def\MP@COMP@@{\empty}
+	%
+	\def\MP@PROFNIT{Propriedade Intelectual e Transferência de Tecnologia para a Inovação}
+	\def\MP@PROFNIT@@{\empty}
+	%
+	\def\@PE{Programa de Especialização}
+	%
+	\def\PE@Safety{Segurança de Aviação e Aeronavegabilidade Continuada}
+	\def\PE@Safety@@{\empty}
+	%
+	\def\@CE{Curso de Especialização}
+	%
+	\def\CE@AAE{Análise de Ambiente Eletromagnético}
+	\def\CE@AAE@@{\empty}
+	%
+	\def\CE@EAA{Engenharia de Armamento Aéreo}
+	\def\CE@EAA@@{\empty}
+	%
+	\def\CE@DS{Data Science}
+	\def\CE@DS@@{\empty}
+	%
+	\def\CE@OSE{Operações de Sistemas Espaciais}
+	\def\CE@OSE@@{\empty}
+	%
+	% \def\ESP@CASSA{Análise e Seleção de Sistemas de Armas}
+	% \def\ESP@CASSA@@{\empty}
+	%
+	% \def\ESP@CEAO{Análise Operacional}
+	% \def\ESP@CEAO@@{\empty}
+}
+% vi: set filetype=tex:

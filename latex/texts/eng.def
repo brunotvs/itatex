@@ -7,32 +7,42 @@
 % ==============================================================================
 \addto\captionsenglish{%
 	% --- Static Proper Nouns & Locations ---
+	\def\refname{Bibliography}
+	\def\listacronymname{List of Acronyms}%
+	\def\listsymbolname{List of Symbols}%
+	\def\framename{Frame}%
+	\def\listingname{Listing}%
+	\def\algorithmname{Algorithm}%
 	\def\ITA{Instituto Tecnol{\'o}gico de Aeron{\'a}utica}%
 	\def\location{Campo Montenegro}%
 	\def\city{S\~{a}o Jos\'{e} dos Campos}%
 	\def\uf{SP}%
 	\def\country{Brazil}%
 	\def\annexname{Annex}%
+	\def\@qualifying{Qualifying Exam}
+	\def\@by{by}
 	%
 	% --- Academic Titles ---
-	\def\@female{\@empty}%
-	\def\@male{\@empty}%
-	\def\prof@female{Prof.~}%
-	\def\prof@male{Prof.~}%
-	\def\dr@female{Dr.}%
-	\def\dr@male{Dr.}%
-	\def\adv@female{Advisor}%
-	\def\adv@male{Advisor}%
-	\def\coadv@female{Co-advisor}%
-	\def\coadv@male{Co-advisor}%
-	\def\pres@female{Chairperson}%
-	\def\pres@male{\pres@female}%
-	\def\memi@male{Internal Member}%
-	\def\memi@female{Internal Member}%
-	\def\meme@male{External Member}%
-	\def\meme@female{External Member}%
-	\def\rec@female{Pro-Rector of Graduate Courses}%
-	\def\rec@male{Pro-Rector of Graduate Courses}%
+	\def\@she{\@empty}%
+	\def\@he{\@empty}%
+	\def\prof@she{Prof.}%
+	\def\prof@he{Prof.}%
+	\def\dr@she{Dr.}%
+	\def\dr@he{Dr.}%
+	\def\adv@she{Advisor}%
+	\def\adv@he{Advisor}%
+	\def\coadv@she{Co-advisor}%
+	\def\coadv@he{Co-advisor}%
+	\def\pres@she{Chairperson}%
+	\def\pres@he{\pres@she}%
+	\def\memi@he{Internal Member}%
+	\def\memi@she{Internal Member}%
+	\def\meme@he{External Member}%
+	\def\meme@she{External Member}%
+	\def\rec@she{Pro-Rector of Graduate Courses}%
+	\def\rec@he{Pro-Rector of Graduate Courses}%
+	\def\coor@she{Course Coordinator of \@workcourse}%
+	\def\coor@he{Course Coordinator of \@workcourse}%
 	%
 	% --- English Grammar Overrides ---
 	% (English lacks gendered nouns, so we simplify Portuguese structural needs)
@@ -51,77 +61,60 @@
 	\def\ciprightsname{Cession of Rights}%
 	\def\ciptitle{Title}%
 	%
+	\def\@fieldof{Field of \@workarea}%
+	%
+	\def\cipttext@course{
+		\@workprogram%
+		\if\@workarea\empty%
+			\relax
+		\else
+			. \@fieldof%
+		\fi
+	}%
+	\def\ciprights@type{\expandafter\MakeUppercase\worklevel}%
+	\def\cipref@work{\expandafter\MakeUppercase\worklevel{}}%
+	%
 	% --- Contextual Vocabulary (Based on Document Type) ---
 	\ifdefstring{\DocumentType}{tg}{%
-		\ifdefstring{\AuthorGender}{male}{\def\authortitle{engineer}}{}%
-		\ifdefstring{\AuthorGender}{female}{\def\authortitle{engineer}}{}%
+		\ifdefstring{\AuthorGender}{he}{\def\authortitle{Engineer}}{}%
+		\ifdefstring{\AuthorGender}{she}{\def\authortitle{Engineer}}{}%
 		\def\course{Undergraduation study}%
 		\def\this@worklevel{this}%
-		\def\worklevel{final paper}%
+		\def\worklevel{Final Paper}%
 		\def\tgtitletext{Final Paper}%
 		\def\titletext{\tgtitletext}%
 		\def\tgcoursetext{Course of \@workcourse}%
 		\def\ciprights@type{\course}%
-		\def\cipttext@course{\@workcourse}%
-		\def\cipref@work{Final paper}%
+		\def\cipref@work{Final Paper}%
 		\def\committeetext{This publication was accepted like Final Work of Undergraduation Study}%
 	}{}%
 	%
 	\ifdefstring{\DocumentType}{msc}{%
-		\ifdefstring{\AuthorGender}{male}{\def\authortitle{master}}{}%
-		\ifdefstring{\AuthorGender}{female}{\def\authortitle{master}}{}%
+		\ifdefstring{\AuthorGender}{he}{\def\authortitle{Master of Science}}{}%
+		\ifdefstring{\AuthorGender}{she}{\def\authortitle{Master of Science}}{}%
 		\def\course{Master of Science}%
 		\def\this@worklevel{this}%
-		\def\worklevel{dissertation}%
-		\def\titletext{\latotitletext}%
-		\def\ciprights@type{\expandafter\MakeUppercase\worklevel}%
-		\def\cipttext@course{\@workcourse. Area of \@workarea{}}%
-		\def\cipref@work{\expandafter\MakeUppercase\worklevel{}}%
+		\def\worklevel{Dissertation}%
 		\def\committeetext{Thesis Committee Composition}%
 	}{}%
 	%
 	\ifdefstring{\DocumentType}{dsc}{%
-		\ifdefstring{\AuthorGender}{male}{\def\authortitle{doctor}}{}%
-		\ifdefstring{\AuthorGender}{female}{\def\authortitle{doctor}}{}%
+		\ifdefstring{\AuthorGender}{he}{\def\authortitle{Doctor of Science}}{}%
+		\ifdefstring{\AuthorGender}{she}{\def\authortitle{Doctor of Science}}{}%
 		\def\course{Doctor of Science}%
 		\def\this@worklevel{this}%
-		\def\worklevel{thesis}%
-		\def\titletext{\latotitletext}%
-		\def\ciprights@type{\expandafter\MakeUppercase\worklevel}%
-		\def\cipttext@course{\@workcourse. Area of \@workarea{}}%
-		\def\cipref@work{\expandafter\MakeUppercase\worklevel{}}%
+		\def\worklevel{Thesis}%
 		\def\committeetext{Thesis Committee Composition}%
 	}{}%
 	%
 	\ifdefstring{\DocumentType}{msp}{%
-		\ifdefstring{\AuthorGender}{male}{\def\authortitle{master}}{}%
-		\ifdefstring{\AuthorGender}{female}{\def\authortitle{master}}{}%
+		\ifdefstring{\AuthorGender}{he}{\def\authortitle{Master of Engineering}}{}%
+		\ifdefstring{\AuthorGender}{she}{\def\authortitle{Master of Engineering}}{}%
 		\def\course{Master of Engineering}%
 		\def\this@worklevel{this}%
-		\def\worklevel{dissertation}%
-		\def\titletext{\strictotitletext}%
-		\def\ciprights@type{\expandafter\MakeUppercase\worklevel}%
-		\def\cipttext@course{\@workcourse. Area of \@workarea{}}%
-		\def\cipref@work{\expandafter\MakeUppercase\worklevel{}}%
+		\def\worklevel{Dissertation}%
 		\def\committeetext{Thesis Committee Composition}%
 	}{}%
-	%
-	\ifdefstring{\DocumentType}{quali}{%
-		\ifdefstring{\AuthorGender}{male}{\def\authortitle{doctor}}{}%
-		\ifdefstring{\AuthorGender}{female}{\def\authortitle{doctor}}{}%
-		\def\course{Doctor of Science}%
-		\def\this@worklevel{this}%
-		\def\worklevel{monography}%
-		\def\titletext{\latotitletext}%
-		\def\ciprights@type{\expandafter\MakeUppercase\worklevel}%
-		\def\cipttext@course{\@workcourse. Area of \@workarea{}}%
-		\def\cipref@work{\expandafter\MakeUppercase\worklevel{}}%
-		\def\committeetext{Thesis Committee Composition}%
-	}{}%
-	%
-	% Coordinators
-	\def\coor@female{Course Coordinator of \@workcourse}%
-	\def\coor@male{Course Coordinator of \@workcourse}%
 }
 
 
@@ -133,8 +126,26 @@
 \addto\extrasenglish{%
 	%
 	% --- Complex Title Builders ---
-	\def\latotitletext{\expandafter\MakeUppercase\worklevel{} presented to the \ITA, in partial fulfillment of the requirements for the degree of \expandafter\MakeUppercase\authortitle{} of Science in the Program of \@workcourse, Field \@workarea.}%
-	\def\strictotitletext{\expandafter\MakeUppercase\worklevel{} presented to the \ITA, in partial fulfillment of the requirements for the degree of \expandafter\MakeUppercase\authortitle{} of Engineering of the Professional Master's Course in \@workcourse.}%
+	\def\titletext@courseandarea{%
+		\@workprogram%
+		\if\@workarea\empty%
+			\relax
+		\else%
+			, \@fieldof%
+		\fi
+	}%
+	%
+	\def\@workcourse@in@program{\@workcourse{} in \@workprogram}
+	%
+	\def\titletext{%
+		\if@qualifying%
+			\@qualifying{} presented%
+		\else%
+			\worklevel{} presented to the Office of the Dean of Graduate Studies of the \ITA%
+		\fi{} %
+		in partial fulfillment of the requirements for the degree of \authortitle{} in the \@workcourse{} in \titletext@courseandarea{}.%
+	}%
+	%
 	\def\aprovedtext{\expandafter\MakeUppercase\worklevel{} approved in its final version by the signatories below:}%
 	%
 	% --- Counter-based Logic Macros ---
@@ -155,7 +166,7 @@
 	}
 	%
 	\def\cipref{%
-		\authors@ref. \textbf{\@title}. \date@year. \pageref{itatex:DocumentEnd}p. \cipref@work{} (\course{} in \@workcourse{}) - \ITA, \city, \date@year.%
+		\authors@ref. \textbf{\@title}. \date@year. \pageref{itatex:DocumentEnd}p. \cipref@work{} (\course{} in \@workprogram{}) - \ITA, \city, \date@year.%
 	}
 }
 % vi: set filetype=tex:

@@ -1,0 +1,99 @@
+\ProvidesFile{register.tex}
+
+
+
+\newcommand{\makeregisterpage}{%
+	\singlespacing
+	\footnotesize
+	\setlength{\baselineskip}{0.1\baselineskip}
+	\setlength{\parskip}{.1em}
+	\setlength{\extrarowheight}{2pt}
+	\setlength{\tabcolsep}{0pt}
+
+	\DTMsetup{datesep={/}}
+
+	\begin{otherlanguage}{brazilian}
+		\begin{titlepage}
+			\begin{center}
+				\begin{tikzpicture}[remember picture, overlay]
+					\draw
+					([shift={(\oddsidemargin,\headheight+2\vpadding)}]current page text area.south west)
+					rectangle
+						([shift={(\evensidemargin+2pt,\headheight)}]current page text area.north east);
+				\end{tikzpicture}%
+				\begin{tabular}{
+						p{3.8cm}|
+						p{3.7cm}|
+						p{4.9cm}|
+						p{2.6cm}
+					}
+					\multicolumn{4}{c}{}                                                                                       \\
+					\multicolumn{4}{c}{\normalsize\MakeUppercase{Folha de registro do documento}}                              \\
+					\multicolumn{4}{c}{}                                                                                       \\
+					\hline
+
+					$^{1.}$~{\scriptsize{}CLASSIFICAÇÃO/TIPO} &
+					$^{2.}$~{\scriptsize{}DATA}               &
+					$^{3.}$~{\scriptsize{}DOCUMENTO Nº}       &
+					$^{4.}$~{\scriptsize{}Nº DE PÁGINAS}                                                                       \\
+
+					\centering\ClassificationType             &
+					\centering\@printregisterdate             &
+					\centering\registernumber@number          &
+					\centering\pageref{itatex:DocumentEnd}                                          \tabularnewline
+					\hline
+
+					\multicolumn{4}{l}{$^{5.}$ \scriptsize TÍTULO E SUBTÍTULO:}                                                \\
+					\multicolumn{4}{p{15cm}}{\foreignlanguage{\document@language}{\bfseries\@title}}                           \\
+					\hline
+
+					\multicolumn{4}{l}{$^{6.}$~\scriptsize\MakeUppercase{\author@a}:}                                          \\
+					\multicolumn{4}{l}{\bfseries\@authors}                                                                     \\
+					\hline
+
+
+					\multicolumn{4}{l}{$^{7.}$~\scriptsize \MakeUppercase{instituição(ões)/órgão(s) interno(s)/divisão(ões)}:} \\
+					\multicolumn{4}{l}{\bfseries\ITA~--~ITA}                                                                   \\
+					\hline
+
+					\multicolumn{4}{l}{$^{8.}$~\scriptsize\MakeUppercase{palavras-chave sugeridas pel\a@o{} \author@a}:}       \\
+					\multicolumn{4}{p{15cm}}{\begin{regkwords}\foreignlanguage{\document@language}{\@keywords}\end{regkwords}} \\
+					\hline
+
+					\multicolumn{4}{l}{$^{9.}$~\scriptsize\MakeUppercase{palavras-chave resultantes de indexação}:}            \\
+					\multicolumn{4}{p{15cm}}{\begin{regkwords}\@regkeywords\end{regkwords}}                                    \\
+					\hline
+
+					\multicolumn{4}{p{15cm}}{$^{10.}$~{\scriptsize\MakeUppercase{apresentação}:}\hfill
+						(\document@presentation@national)~\textbf{Nacional}\hspace{3ex}
+						(\document@presentation@international)~\textbf{Internacional}\hspace{1ex}}                          \\
+					\multicolumn{4}{p{15cm}}{%
+						ITA, São José dos Campos. Curso de \capitalisewords{\course}. Programa de Pós-Graduação
+						em \cipttext@course.
+						Orientador:~\advI@prof\ \advI@title\ \advI@name. Defesa em {\DTMsetstyle{ddmmyyyy}\DTMdate{\@date}}.
+						Publicada em \date@year.
+					}       \\
+					\hline
+
+					\multicolumn{4}{l}{$^{11.}$ \scriptsize RESUMO:}                                                           \\
+					\multicolumn{4}{p{15cm}}{
+						\csname abstract@\document@language \endcsname
+					}                                                             \\
+				\end{tabular}
+				\vfill
+				\begin{tabular}{ p{15cm} }
+					\hline
+
+					{$^{12.}$~\scriptsize GRAU DE SIGILO:}                             \\
+					{}                                                                 \\
+					\multicolumn{1}{c}{
+						(\itatex@secrecylevel@ostensive) \textbf{OSTENSIVO} \hspace{2.0cm}
+						(\itatex@secrecylevel@reserved) \textbf{RESERVADO} \hspace{2.0cm}
+						(\itatex@secrecylevel@secret) \textbf{SECRETO}
+					} \\
+					{}                                                                 \\
+				\end{tabular}
+			\end{center}
+		\end{titlepage}
+	\end{otherlanguage}
+}

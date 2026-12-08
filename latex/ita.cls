@@ -31,6 +31,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ita}[2019/10/07 ITA class for scientific documents]
 
+\newcommand{\ita@pagelimit}{9999}
 \newcommand{\DocumentType}{\relax}
 \newcommand{\AuthorGender}{\relax}
 \newcommand{\CoverType}{\relax}
@@ -38,6 +39,10 @@
 \newcounter{whileloop} \setcounter{whileloop}{0}
 \newcommand{\@i}{whileloop}
 
+\newcommand{\setpagelimit}[1]{\renewcommand{\ita@pagelimit}{#1}}
+\newcommand{\@presentedas}{\worklevel}
+
+\newif\if@qualifying \@qualifyingfalse
 \DeclareOption{tg}{%
 	\renewcommand{\DocumentType}{tg}%
 	\renewcommand{\CoverType}{tg}%
@@ -64,17 +69,10 @@
 
 
 \DeclareOption{quali}{%
-	\renewcommand{\DocumentType}{quali}%
-	\renewcommand{\CoverType}{thesis}
+	\@qualifyingtrue
+	\renewcommand{\CoverType}{quali}
 }
 
-\DeclareOption{male}{%
-	\renewcommand{\AuthorGender}{male}%
-}
-
-\DeclareOption{female}{%
-	\renewcommand{\AuthorGender}{female}%
-}
 
 \newcommand{\itatex@secrecylevel@ostensive}{~\ ~}
 \newcommand{\itatex@secrecylevel@reserved}{~\ ~}
@@ -101,20 +99,71 @@
 	\PassOptionsToClass{\CurrentOption}{book}
 }
 
-\ExecuteOptions{msc,female,ostensive}
+\ExecuteOptions{msc,ostensive}
 \ProcessOptions\relax
 
 \LoadClass[a4paper,12pt]{book}
 
-\RequirePackage{ifthen}
-\RequirePackage{calc}
-\RequirePackage{setspace}
-\RequirePackage{lastpage}
-\RequirePackage{bookmark}
-\RequirePackage{graphicx}
+\RequirePackage{array}
 \RequirePackage{babel}
-\RequirePackage{mfirstuc}
+\RequirePackage{bookmark}
+\RequirePackage{calc}
+\RequirePackage{caption}
+\RequirePackage{datetime2}
+\RequirePackage{emptypage}
 \RequirePackage{fancyhdr}
+\RequirePackage{float}
+\RequirePackage{graphicx}
+\RequirePackage{ifthen}
+\RequirePackage{lastpage}
+\RequirePackage{mfirstuc}
+\RequirePackage{setspace}
+\RequirePackage{tikzpagenodes}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+
+\RequireDateTimeModule{portuges}
+\DTMsetup{useregional}
+
+\hypersetup{hidelinks}
+
+\DeclareCaptionListFormat{format}{#1~#2~--}
+\captionsetup{listformat=format,margin=10pt,labelfont=normal,labelsep=endash,textformat=period}
+
+\floatstyle{plain}
+\restylefloat{figure}
+\DeclareCaptionListFormat{figure}{\figurename~#2~--}
+\captionsetup[figure]{listformat=figure}
+
+\floatstyle{plaintop}
+\restylefloat{table}
+\DeclareCaptionListFormat{table}{\tablename~#2~--}
+\captionsetup[table]{listformat=table}
+
+\floatstyle{plaintop}
+\newfloat{frame}{htpb}{lofr}[chapter]
+\floatname{frame}{Frame}
+\DeclareCaptionListFormat{frame}{\framename~#2~--}
+\captionsetup[frame]{listformat=frame}
+
+\floatstyle{plaintop}
+\newfloat{listing}{htbp}{lolt}[chapter]
+\floatname{listing}{Listing}
+\DeclareCaptionListFormat{listing}{\listingname~#2~--}
+\captionsetup[listing]{listformat=listing}
+
+\floatstyle{plaintop}
+\newfloat{algorithm}{htbp}{loalg}[chapter]
+\floatname{algorithm}{Algorithm}
+\DeclareCaptionListFormat{algorithm}{\algorithmname~#2~--}
+\captionsetup[algorithm]{listformat=algorithm}
+
+\def\listoffigures{\listof{figure}{\listfigurename}}
+\def\listoftables{\listof{table}{\listtablename}}
+\def\listofframes{\listof{frame}{\listframename}}
+\def\listoflistings{\listof{listing}{\listlistingname}}
+\def\listofalgorithms{\listof{algorithm}{\listalgorithmname}}
+
 
 \fancypagestyle{plain}{
 	\fancyhf{}
@@ -129,17 +178,59 @@
 	}
 }
 
+
+% Set page lengths (margins, headers, footers etc.)
+
+\onehalfspacing
+
+\newlength{\vpadding}
+\newlength{\bottomheight}
+
+\setlength\hoffset{-1in}
+\setlength\voffset{-1in}
+
+\setlength\evensidemargin{2cm}%
+\setlength\oddsidemargin{3cm}%
+
+
+\setlength\textwidth{\paperwidth-\evensidemargin-\oddsidemargin}
+
+\setlength\vpadding{1ex}
+
+\setlength\topmargin{0cm}
+
+\setlength\bottomheight{2cm}
+
+\setlength\headheight{3cm-2\vpadding}
+\setlength\headsep{2\vpadding}
+\setlength\textheight{\paperheight-\topmargin-\headheight-\headsep-\bottomheight}
+
+\setlength\footskip{\bottomheight-1cm}
+\setlength{\parindent}{3.5em}
+\setlength{\parskip}{1ex}
+
+
+\InputIfFileExists{programs/default.def}{}{}
+\InputIfFileExists{programs/pt-br.def}{}{}
+\InputIfFileExists{programs/eng.def}{}{}
+
 \InputIfFileExists{texts/default.def}{}{}
 \InputIfFileExists{texts/pt-br.def}{}{}
 \InputIfFileExists{texts/eng.def}{}{}
 
+
 \InputIfFileExists{coverpages/\CoverType.tex}{}{}
 \InputIfFileExists{coverpages/cip.tex}{}{}
+\InputIfFileExists{coverpages/register.tex}{}{}
 
 \InputIfFileExists{helpers/macros.tex}{}{}
 \InputIfFileExists{helpers/envs.tex}{}{}
 \InputIfFileExists{helpers/controls.tex}{}{}
 \InputIfFileExists{helpers/sections.tex}{}{}
+
+\renewcommand{\footnote}{
+	\ClassError{ITA}{No footnote allowed}{Remove footnote}
+}
 
 \def\pagenumbering#1{%
 	\gdef\thepage{\csname @#1\endcsname
@@ -148,50 +239,9 @@
 
 \setcounter{secnumdepth}{5}
 
-% Set page lengths (margins, headers, footers etc.)
-
-\onehalfspacing
-
-\setlength\voffset{-1in}
-\setlength\hoffset{-1in}
-\setlength\topmargin{0mm}
-\setlength\headsep{3mm}
-
-\setlength\oddsidemargin{3cm}%
-\ifthenelse{\boolean{@twoside}}{%
-	\setlength\evensidemargin{2cm}%
-
-}{%
-	\setlength\evensidemargin{3cm}%
-}
-
-\setlength\textwidth{16cm}
-\setlength\textheight{250mm-0.5\headsep}
-\setlength\headheight{3cm-0.5\headsep}
-\setlength{\parindent}{3.5em}
-\setlength{\parskip}{1ex}
-
-\newcommand{\workarea}[1]{%
-	\renewcommand{\@workarea}{#1}
-}
-
-\newcommand{\workcourse}[1]{%
-	\renewcommand{\@workcourse}{#1}
-}
-
-\newcommand{\workareabr}[1]{%
-	\renewcommand{\@workareabr}{#1}
-}
-\newcommand{\@workareabr}{\empty}
-
-\newcommand{\workcoursebr}[1]{%
-	\renewcommand{\@workcoursebr}{#1}
-}
-\newcommand{\@workcoursebr}{\empty}
-
 \newcommand{\author@a}{\empty}
 \newcommand{\defauthor@a}{%
-	\ifthenelse{\equal{\AuthorGender}{male}}%
+	\ifthenelse{\equal{\AuthorGender}{he}}%
 	{%
 		\ifthenelse{\equal{\thec@author}{1}}
 		{%
@@ -210,7 +260,7 @@
 }
 
 \def\defa@o{%
-	\ifdefstring{\AuthorGender}{male}{%
+	\ifdefstring{\AuthorGender}{he}{%
 		\ifnum\value{c@author}=1 \def\a@o{\a@o@m@s}\else \def\a@o{\a@o@m@p}\fi
 	}{%
 		\ifnum\value{c@author}=1 \def\a@o{\a@o@f@s}\else \def\a@o{\a@o@f@p}\fi
@@ -218,35 +268,47 @@
 }%
 %
 
-\renewcommand{\author}[2][\empty]{%
-	\def\author@name{#2}
+\renewcommand{\author}[4][\empty]{%
+	\ifthenelse{\( \equal{#2}{he} \OR \equal{#2}{she} \)}{
+		\relax
+	}{
+		\ClassError{ita}{First argument must be 'he' or 'she', was #2 instead}{}
+	}
+
+	\ifthenelse{\(\equal{\AuthorGender}{she} \AND \equal{#2}{he}\)}{
+		\renewcommand{\AuthorGender}{he}
+	}{
+		\renewcommand{\AuthorGender}{#2}
+	}
+
+	\def\author@name{#3~#4}
 	\gdef\@author{%
 		\ifthenelse{\equal{#1}{\empty}}{}{%
 			#1~%
 		}%
-		#2
+		#3~#4
 	}%
-	\@addauthor{#1}{#2}%
+	\@addauthor{#1}{#3}{#4}%
 }
 
 \newcounter{c@author} \setcounter{c@author}{0}
-\newcommand{\@addauthor}[2]{%
+\newcommand{\@addauthor}[3]{%
 	\stepcounter{c@author}
 	\expandafter\def\csname @author\Roman{c@author}\endcsname{%
 		\ifthenelse{\equal{#1}{\empty}}{}{%
 			#1~%
 		}%
-		#2
+		#2~#3
 	}%
 	\expandafter\def\csname author\Roman{c@author}@name\endcsname{%
+		#2~#3%
+	}%
+	\expandafter\def\csname author\Roman{c@author}@first\endcsname{%
 		#2%
 	}%
-	\expandafter\def\csname author\Roman{c@author}@last\endcsname{\TheLastWord{%
-			#2%
-		}}%
-	\expandafter\def\csname author\Roman{c@author}@first\endcsname{\RemoveTheLastWord{%
-			#2%
-		}}%
+	\expandafter\def\csname author\Roman{c@author}@last\endcsname{%
+		#3%
+	}%
 }
 
 \newcommand{\@authors}{%
@@ -272,6 +334,46 @@
 	\@addaddress{#1}
 }
 
+\newcounter{c@streetaddress} \setcounter{c@streetaddress}{0}
+\newcommand{\streetaddress}[3]{
+	\stepcounter{c@streetaddress}%
+	\expandafter\def\csname @streetaddress@type\Roman{c@streetaddress}\endcsname{#1}%
+	\expandafter\def\csname @streetaddress@name\Roman{c@streetaddress}\endcsname{#2}%
+	\expandafter\def\csname @streetaddress@number\Roman{c@streetaddress}\endcsname{#3}%
+}
+
+\newcounter{c@addresscomplement} \setcounter{c@addresscomplement}{0}
+\newcommand{\addresscomplement}[2]{
+	\stepcounter{c@addresscomplement}%
+	\expandafter\def\csname @addresscomplement@type\Roman{c@addresscomplement}\endcsname{#1}%
+	\expandafter\def\csname @addresscomplement@number\Roman{c@addresscomplement}\endcsname{#2}%
+}
+
+\newcounter{c@addressdistrict} \setcounter{c@addressdistrict}{0}
+\newcommand{\addressdistrict}[1]{
+	\stepcounter{c@addressdistrict}%
+	\expandafter\def\csname @addressdistrict@name\Roman{c@addressdistrict}\endcsname{#1}%
+}
+
+\newcounter{c@addresscity} \setcounter{c@addresscity}{0}
+\newcommand{\addresscity}[1]{
+	\stepcounter{c@addresscity}%
+	\expandafter\def\csname @addresscity@name\Roman{c@addresscity}\endcsname{#1}%
+}
+
+\newcounter{c@addressstate} \setcounter{c@addressstate}{0}
+\newcommand{\addressstate}[2]{
+	\stepcounter{c@addressstate}%
+	\expandafter\def\csname @addressstate@name\Roman{c@addressstate}\endcsname{#1}%
+	\expandafter\def\csname @addressstate@acronym\Roman{c@addressstate}\endcsname{#2}%
+}
+
+\newcounter{c@addresscode} \setcounter{c@addresscode}{0}
+\newcommand{\addresscode}[1]{
+	\stepcounter{c@addresscode}%
+	\expandafter\def\csname @addresscode\Roman{c@addresscode}\endcsname{#1}%
+}
+
 \newcommand{\@address}{\@empty}
 
 \newcounter{c@address} \setcounter{c@address}{0}
@@ -280,19 +382,6 @@
 	\expandafter\def\csname @address\Roman{c@address}\endcsname{#1}%
 }
 
-\newcommand{\author@address}{%
-	\setcounter{\@i}{0}%
-	\newcounter{@temp} \setcounter{@temp}{\value{c@author}}
-	\whiledo{\value{\@i}<\value{@temp}}{%
-		\stepcounter{\@i}
-		\noindent\begin{minipage}{.5\textwidth}
-			\rule{6cm}{.1pt}\par%
-			\csname author\Roman{\@i}@name\endcsname\par%
-			\csname @address\Roman{\@i}\endcsname\par%
-		\end{minipage}%
-		\ifthenelse{\isodd{\value{\@i}}}{\hfill}{\par\vfill\par}%
-	}%  
-}
 
 \newcommand{\authors@ref@n}{0}
 \newcommand{\authors@ref}{%
@@ -324,13 +413,20 @@
 
 \newcommand{\@sep}{&}
 
+% \subscriber{f or m [gender]}{prof or blank}{d or m [title]}
+%           {name}{adv or coadv or rec}
+\newcounter{c@subs}\setcounter{c@subs}{0}
+\newcommand{\@addsubscriber}[6]{%
+	\stepcounter{c@subs}
+	\expandafter\def\csname subs\Roman{c@subs}@prof\endcsname{\csname #2@#1\endcsname}%
+	\expandafter\def\csname subs\Roman{c@subs}@title\endcsname{\csname #3@#1\endcsname}%
+	\expandafter\def\csname subs\Roman{c@subs}@name\endcsname{#4}
+	\expandafter\def\csname subs\Roman{c@subs}@text\endcsname{\csname #5@#1\endcsname}%
+	\expandafter\def\csname subs\Roman{c@subs}@inst\endcsname{#6}%
+}
+
 \newcounter{c@adv}\setcounter{c@adv}{0}
 \newcommand{\advisor}[5]{%
-	\def\adv@prof{\csname #2@#1\endcsname}%
-	\def\adv@title{\csname #3@#1\endcsname}%
-	\def\adv@name{#4}%
-	\def\adv@text{\csname adv@#1\endcsname}%
-	\def\adv@inst{#5}%
 	\@addadvisor{#1}{#2}{#3}{#4}{#5}%
 	\@addsubscriber{#1}{#2}{#3}{#4}{adv}{#5}%
 	\@addmember{#1}{#2}{#3}{#4}{adv}{#5}%
@@ -358,11 +454,6 @@
 
 \newcounter{c@coadv}\setcounter{c@coadv}{0}
 \newcommand{\coadvisor}[5]{%
-	\def\coadv@prof{\csname #2@#1\endcsname}%
-	\def\coadv@title{\csname #3@#1\endcsname}%
-	\def\coadv@name{#4}%
-	\def\coadv@text{\csname adv@#1\endcsname}%
-	\def\coadv@inst{#5}%
 	\@addcoadvisor{#1}{#2}{#3}{#4}{#5}%
 	\@addsubscriber{#1}{#2}{#3}{#4}{coadv}{#5}%
 	\@addmember{#1}{#2}{#3}{#4}{adv}{#5}%
@@ -388,37 +479,20 @@
 	}%
 }
 
-% \subscriber{f or m [gender]}{prof or blank}{d or m [title]}
-%           {name}{adv or coadv or rec}
-\newcounter{c@subs}\setcounter{c@subs}{0}
-\newcommand{\subscriber}[6]{%
-	\def\subs@prof{\csname #2@#1\endcsname}%
-	\def\subs@title{\csname #3@#1\endcsname}%
-	\def\subs@name{#4}
-	\def\subs@text{\csname #5@#1\endcsname}%
-	\def\subs@inst{#6}%
-	\@addsubscriber{#1}{#2}{#3}{#4}{#5}{#6}
+\newcommand{\chairperson}[5]{%
+	\@addmember{#1}{#2}{#3}{#4}{pres}{#5}
 }
 
-\newcommand{\@addsubscriber}[6]{%
-	\stepcounter{c@subs}
-	\expandafter\def\csname subs\Roman{c@subs}@prof\endcsname{\csname #2@#1\endcsname}%
-	\expandafter\def\csname subs\Roman{c@subs}@title\endcsname{\csname #3@#1\endcsname}%
-	\expandafter\def\csname subs\Roman{c@subs}@name\endcsname{#4}
-	\expandafter\def\csname subs\Roman{c@subs}@text\endcsname{\csname #5@#1\endcsname}%
-	\expandafter\def\csname subs\Roman{c@subs}@inst\endcsname{#6}%
+
+\newcommand{\internalmember}[5]{%
+	\@addmember{#1}{#2}{#3}{#4}{memi}{#5}
+}
+
+\newcommand{\externalmember}[5]{%
+	\@addmember{#1}{#2}{#3}{#4}{meme}{#5}
 }
 
 \newcounter{c@memb}\setcounter{c@memb}{0}
-\newcommand{\member}[6]{%
-	\def\subs@prof{\csname #2@#1\endcsname}%
-	\def\subs@title{\csname #3@#1\endcsname}%
-	\def\subs@name{#4}
-	\def\subs@text{\csname #5@#1\endcsname}%
-	\def\subs@inst{#6}%
-	\@addmember{#1}{#2}{#3}{#4}{#5}{#6}
-}
-
 \newcommand{\@addmember}[6]{%
 	\stepcounter{c@memb}
 	\expandafter\def\csname memb\Roman{c@memb}@prof\endcsname{\csname #2@#1\endcsname}%
@@ -428,64 +502,46 @@
 	\expandafter\def\csname memb\Roman{c@memb}@inst\endcsname{#6}%
 }
 
-\newcommand{\memb@line}{%
-	\begin{tabular*}{\textwidth}{
-			@{\extracolsep{0pt}}l
-			@{\extracolsep{.5em}}l
-			@{\extracolsep{\fill}}c
-			@{\extracolsep{0pt}}l
-			c
-			r
-		}
-		\setcounter{\@i}{0}%
-		\whiledo{\value{\@i}<\value{c@memb}}{%
-			\stepcounter{\@i}%
-			\csname memb\Roman{\@i}@prof\endcsname%
-			\csname memb\Roman{\@i}@title\endcsname\@sep%
-			\csname memb\Roman{\@i}@name\endcsname\@sep%
-			\hfill\@sep%
-			\csname memb\Roman{\@i}@text\endcsname\@sep%
-			-\@sep%
-			\csname memb\Roman{\@i}@inst\endcsname\\
-		}
-	\end{tabular*}
-}
+\DeclareDocumentCommand{\program}{m m O{@}}{
+	\@ifundefined{#1@#2}{\ClassError{ita}{There is no programm named #1-#2}{Check available programs}}{}
+	\@ifundefined{#1@#2@#3}{\ClassError{ita}{Invalid area for the program #1-#2 - area #3}{
+			Check your program areas. Command usage \\program\{XX\}\{SIGLA\}\{AREA\}
+		}}{}
 
-\newcommand{\sub@line}{%
-	\setcounter{\@i}{0}
-	\whiledo{\value{\@i}<\value{c@subs}}{%
-		\stepcounter{\@i}
-		\csname subs\Roman{\@i}@prof\endcsname{}~%
-		\csname subs\Roman{\@i}@title\endcsname{}~%
-		\csname subs\Roman{\@i}@name\endcsname\par%
-		\vspace{-\parskip}\csname subs\Roman{\@i}@text\endcsname%
-		\vfill\par
-	}
+
+	\def\@workcourse{\@nameuse{@#1}}
+	\def\@workprogram{\@nameuse{#1@#2}}
+	\def\@workarea{\@nameuse{#1@#2@#3}}
 }
 
 \newcommand{\abstract}[2]{
 	\expandafter\def\csname abstract@#1\endcsname{#2}
 }
 
-\newcommand{\printabstract}{%
-	\begin{otherlanguage}{brazilian}%
-		\chapter*{\abstractname}%
-		\abstract@brazilian%
-	\end{otherlanguage}%
-
-	\begin{otherlanguage}{english}%
-		\chapter*{\abstractname}%
-		\abstract@english%
+\newcommand{\printabstract}[1]{%
+	\begin{otherlanguage}{#1}%
+		\chapter{\abstractname}%
+		\@nameuse{abstract@#1}%
 	\end{otherlanguage}%
 }
 
 \newcommand{\keywords}[1]{\renewcommand{\@keywords}{#1}}
-
 \newcommand{\@keywords}{\@empty}
 
 \newcommand{\regkeywords}[1]{\renewcommand{\@regkeywords}{#1}}
-
 \newcommand{\@regkeywords}{\@empty}
+
+\newcommand{\registerdate}[1]{%
+	\def\@registerdate{\DTMdate{#1}}
+}
+\newcommand{\@printregisterdate}{%
+	\@registerdate
+}
+
+\newcommand{\registernumber}[1]{
+	\renewcommand{\registernumber@number}{#1}
+}
+\newcommand{\registernumber@number}{\empty}
 
 \AtBeginDocument{%
 	\@ifpackageloaded{biblatex}{%
@@ -501,114 +557,21 @@
 	}{}
 
 	\defauthor@a \defa@o
-	\RequirePackage{datetime2}
-	\DTMsetup{useregional}
 	\newcommand{\itatex@date}{\DTMdate{\@date}}
 	\DTMsavedate{itatexdate}{\@date}
 	\newcommand{\date@year}{\DTMfetchyear{itatexdate}}
 	\pagestyle{plain}
+
+
+	\newcounter{c@mainpages}
+	\setcounter{c@mainpages}{\numexpr\getpagerefnumber{itatex:BeginMainMatter}-\getpagerefnumber{itatex:BeginBackMatter}}
+	\ifnum\value{c@mainpages}>\ita@pagelimit\relax
+		\ClassWarningNoLine{ita}{Relatorio com \the\ita@textpages\space paginas textuais
+			(Introducao ate Conclusao). O limite e \ita@pagelimit}%
+	\fi
 }
 
-\newcommand{\registerdate}[1]{%
-	\def\@registerdate{#1}
-}
-\newcommand{\@printregisterdate}{%
-	\@registerdate
-}
 
-\newcommand{\registernumber}[1]{
-	\renewcommand{\registernumber@number}{#1}
-}
-\newcommand{\registernumber@number}{\empty}
-
-\newcommand{\makeregisterpage}{%
-	\singlespacing
-	\footnotesize
-	\setlength{\baselineskip}{0.1\baselineskip}
-	\setlength{\linewidth}{15cm}
-	\setlength{\parskip}{.1em}
-	\setlength{\extrarowheight}{2pt}
-	\setlength{\tabcolsep}{0pt}
-	\thispagestyle{empty}
-	\DTMsetup{datesep={/}}
-	\begin{otherlanguage}{brazilian}
-
-		\begin{titlepage}
-			\centering
-			\begin{tabular}{|
-					p{4.5cm}|
-					p{3.3cm}|
-					p{4.2cm}|
-					p{3cm}|
-				}
-				\hline
-				\multicolumn{4}{|c|}{}                                                                                       \\
-				\multicolumn{4}{|c|}{\normalsize\MakeUppercase{Folha de registro do documento}}                              \\
-				\multicolumn{4}{|c|}{}                                                                                       \\
-				\hline
-
-				$^{1.}$~{\scriptsize{}CLASSIFICAÇÃO/TIPO} &
-				$^{2.}$~{\scriptsize{}DATA}               &
-				$^{3.}$~{\scriptsize{}DOCUMENTO Nº}       &
-				$^{4.}$~{\scriptsize{}Nº DE PÁGINAS}                                                                         \\
-
-				\centering\ClassificationType             &
-				\centering\@printregisterdate             &
-				\centering\registernumber@number          &
-				\centering\pageref{itatex:DocumentEnd}                                          \tabularnewline
-				\hline
-
-				\multicolumn{4}{|l|}{$^{5.}$ \scriptsize TÍTULO E SUBTÍTULO:}                                                \\
-				\multicolumn{4}{|p{15cm}|}{\foreignlanguage{\document@language}{\bfseries\@title}}                           \\
-				\hline
-
-				\multicolumn{4}{|l|}{$^{6.}$~\scriptsize\MakeUppercase{\author@a}:}                                          \\
-				\multicolumn{4}{|l|}{\bfseries\@authors}                                                                     \\
-				\hline
-
-
-				\multicolumn{4}{|l|}{$^{7.}$~\scriptsize \MakeUppercase{instituição(ões)/órgão(s) interno(s)/divisão(ões)}:} \\
-				\multicolumn{4}{|l|}{\bfseries\ITA~--~ITA}                                                                   \\
-				\hline
-
-				\multicolumn{4}{|l|}{$^{8.}$~\scriptsize\MakeUppercase{palavras-chave sugeridas pel\a@o{} \author@a}:}       \\
-				\multicolumn{4}{|p{15cm}|}{\begin{regkwords}\foreignlanguage{\document@language}{\@keywords}\end{regkwords}} \\
-				\hline
-
-				\multicolumn{4}{|l|}{$^{9.}$~\scriptsize\MakeUppercase{palavras-chave resultantes de indexação}:}            \\
-				\multicolumn{4}{|p{15cm}|}{\begin{regkwords}\@regkeywords\end{regkwords}}                                    \\
-				\hline
-
-				\multicolumn{4}{|p{15cm}|}{$^{10.}$~{\scriptsize\MakeUppercase{apresentação}:}\hfill
-					(\document@presentation@national)~\textbf{Nacional}\hspace{3ex}
-					(\document@presentation@international)~\textbf{Internacional}\hspace{1ex}}                          \\
-				\multicolumn{4}{|p{15cm}|}{%
-					ITA, São José dos Campos. Curso de \capitalisewords{\course}. Programa de Pós-Graduação
-					em \@workcoursebr. Área de \@workareabr.
-					Orientador:~\adv@prof\ \adv@title\ \adv@name. Defesa em {\DTMsetstyle{ddmmyyyy}\DTMdate{\@date}}.
-					Publicada em \date@year.
-				}            \\
-				\hline
-
-				\multicolumn{4}{|l|}{$^{11.}$ \scriptsize RESUMO:}                                                           \\
-				\multicolumn{4}{|p{15cm}|}{
-					\csname abstract@\document@language \endcsname
-				}                                                               \\
-				\hline
-
-				\multicolumn{4}{|l|}{$^{12.}$~\scriptsize GRAU DE SIGILO:}                                                   \\
-				\multicolumn{4}{|c|}{}                                                                                       \\
-				\multicolumn{4}{|c|}{
-					(\itatex@secrecylevel@ostensive) \textbf{OSTENSIVO} \hspace{2.0cm}
-					(\itatex@secrecylevel@reserved) \textbf{RESERVADO} \hspace{2.0cm}
-					(\itatex@secrecylevel@secret) \textbf{SECRETO}
-				}                                           \\
-				\multicolumn{4}{|c|}{}                                                                                       \\
-				\hline
-			\end{tabular}
-		\end{titlepage}
-	\end{otherlanguage}
-}
 
 \AtEndDocument{%
 	\label{itatex:DocumentEnd}
@@ -621,9 +584,8 @@
 		\newcommand{\document@presentation@international}{~X~}
 	}
 
-	\cleardoublepage
 	\ifthenelse{\NOT\(\equal{\DocumentType}{quali}\)}{
-		\pdfbookmark[0]{Folha de Registro do Documento}{Folha de Registro do Documento}
+		\pdfbookmark[0]{Folha de Registro do Documento}{bookmark:\thechapter}
 		\makeregisterpage
 	}{}
 }

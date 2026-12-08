@@ -2,7 +2,11 @@
 
 \renewcommand\maketitle{%
 	\begin{titlepage}%    
-		{\noindent\large\titletext\par}
+		{%
+			\hyphenpenalty=10000%
+			\tolerance=10000%
+			\noindent\large\titletext\par%
+		}%
 		\vfill\par
 		\begin{center}
 			{\bf
@@ -49,4 +53,37 @@
 	\end{titlepage}
 }
 
+\newcommand{\memb@line}{%
+	\begin{tabular*}{\textwidth}{
+			@{\extracolsep{0pt}}l
+			@{\extracolsep{.5em}}l
+			@{\extracolsep{\fill}}c
+			@{\extracolsep{0pt}}l
+			c
+			r
+		}
+		\setcounter{\@i}{0}%
+		\whiledo{\value{\@i}<\value{c@memb}}{%
+			\stepcounter{\@i}%
+			\csname memb\Roman{\@i}@prof\endcsname~%
+			\csname memb\Roman{\@i}@title\endcsname\@sep%
+			\csname memb\Roman{\@i}@name\endcsname\@sep%
+			\hfill\@sep%
+			\csname memb\Roman{\@i}@text\endcsname\@sep%
+			-\@sep%
+			\csname memb\Roman{\@i}@inst\endcsname\\
+		}
+	\end{tabular*}
+}
 
+\newcommand{\sub@line}{%
+	\setcounter{\@i}{0}
+	\whiledo{\value{\@i}<\value{c@subs}}{%
+		\stepcounter{\@i}
+		\csname subs\Roman{\@i}@prof\endcsname{}~%
+		\csname subs\Roman{\@i}@title\endcsname{}~%
+		\csname subs\Roman{\@i}@name\endcsname\par%
+		\vspace{-\parskip}\csname subs\Roman{\@i}@text\endcsname%
+		\vfill\par
+	}
+}

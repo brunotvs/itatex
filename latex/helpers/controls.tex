@@ -1,37 +1,57 @@
 \ProvidesFile{controls.tex}
 
-\newif\if@frontmatter
+\newif\if@frontmatter \@frontmatterfalse
 \renewcommand{\frontmatter}{%
-    \cleardoublepage
-    \@mainmatterfalse
-    \pagenumbering{Roman}%
+	\cleardoublepage
+	\@frontmattertrue
+	\@mainmatterfalse
+	\@backmatterfalse
+	\@appendixfalse
+	\pagenumbering{Roman}%
+}
+
+\renewcommand{\mainmatter}{%
+	\cleardoublepage
+	\@frontmatterfalse
+	\@mainmattertrue
+	\@backmatterfalse
+	\@appendixfalse
+	\pagenumbering{arabic}%
+	\label{itatex:BeginMainMatter}
+}
+
+\newif\if@backmatter \@backmatterfalse
+\renewcommand{\backmatter}{%
+	\if@openright
+		\cleardoublepage
+	\else
+		\clearpage
+	\fi
+	\@frontmatterfalse
+	\@mainmatterfalse
+	\@appendixfalse
+	\@backmattertrue
+	\label{itatex:BeginBackMatter}
 }
 
 \newif\if@appendix \@appendixfalse
 \renewcommand{\appendix}{\par
-    \@appendixtrue
-    \@mainmatterfalse
-    \setcounter{chapter}{0}%
-    \setcounter{section}{0}%
-    \gdef\@chapapp{\appendixname}%
-    \gdef\thechapter{\@Alph\c@chapter}%
+	\@frontmatterfalse
+	\@mainmatterfalse
+	\@backmatterfalse
+	\@appendixtrue
+	\setcounter{chapter}{0}%
+	\setcounter{section}{0}%
+	\gdef\@chapapp{\appendixname}%
+	\gdef\thechapter{\@Alph\c@chapter}%
 }
 
 \newcommand{\annex}{\par
-    \@appendixtrue
-    \@mainmatterfalse
-    \setcounter{chapter}{0}%
-    \setcounter{section}{0}%
-    \gdef\@chapapp{\annexname}%
-    \gdef\thechapter{\@Alph\c@chapter}%
+	\@appendixtrue
+	\@mainmatterfalse
+	\setcounter{chapter}{0}%
+	\setcounter{section}{0}%
+	\gdef\@chapapp{\annexname}%
+	\gdef\thechapter{\@Alph\c@chapter}%
 }
 
-\renewcommand{\backmatter}{%
-    \if@openright
-        \cleardoublepage
-    \else
-        \clearpage
-    \fi
-    \@mainmatterfalse
-    \@appendixfalse
-}

@@ -1,0 +1,57 @@
+\ProvidesFile{thesis.tex}
+
+\renewcommand\maketitle{%
+	\begin{titlepage}%    
+		\center
+		\begin{spacing}{1.5}
+			{\Large\sc ITA -- \ITA } \\
+			{\Large\sc \@workcourse@in@program } \\
+			\if\@workarea\empty%
+				\relax
+			\else
+				{\large \sc \@fieldof}%
+			\fi
+		\end{spacing}
+
+		\vfill
+
+		{\bf\Large\begin{doublespace}
+				\MakeUppercase{\@title}
+			\end{doublespace}}
+
+		\vfill
+
+		\@by\\
+		{\bf\large\@author\par}
+
+		\vfill
+
+		\normalsize
+		\hspace{\fill}
+		\parbox[b]{8.5cm}{\titletext}%
+
+		\vfill\par
+		{\large
+			\sub@line
+			\location\\
+			\city, \uf{} - \country\\
+			\date@year
+		}
+	\end{titlepage}
+}
+
+\newcommand{\makecommittee}{%     
+	\relax
+}
+
+\newcommand{\sub@line}{%
+	\setcounter{\@i}{0}
+	\whiledo{\value{\@i}<\value{c@subs}}{%
+		\stepcounter{\@i}
+		\csname subs\Roman{\@i}@prof\endcsname{}~%
+		\csname subs\Roman{\@i}@title\endcsname{}~%
+		\csname subs\Roman{\@i}@name\endcsname\par%
+		\vspace{-\parskip}\csname subs\Roman{\@i}@text\endcsname%
+		\vfill\par
+	}
+}

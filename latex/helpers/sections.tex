@@ -2,21 +2,26 @@
 
 \def\numberline#1{#1~}
 
-\def\@chapter[#1]#2{\ifnum \c@secnumdepth >\m@ne
+\def\@chapter[#1]#2{
+	\ifnum \c@secnumdepth >\m@ne
+		\if@frontmatter
+			\protect\pdfbookmark[0]{#2}{bookmark:\thechapter}
+		\fi
+
+		\if@mainmatter
+			\refstepcounter{chapter}%
+			\typeout{\thechapter.}%
+			\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+		\fi
+
+		\if@backmatter
+			\addcontentsline{toc}{chapter}{#1}%
+		\fi
+
 		\if@appendix
 			\refstepcounter{chapter}%
 			\typeout{\thechapter.}%
-			\addcontentsline{toc}{chapter}%
-			{\protect\numberline{\@chapapp{} \thechapter~-}#1}%
-		\else
-			\if@mainmatter
-				\refstepcounter{chapter}%
-				\typeout{\thechapter.}%
-				\addcontentsline{toc}{chapter}%
-				{\protect\numberline{\thechapter}#1}%
-			\else
-				\addcontentsline{toc}{chapter}{#1}%
-			\fi
+			\addcontentsline{toc}{chapter}{\protect\numberline{\@chapapp{} \thechapter~-}#1}%
 		\fi
 	\else
 		\addcontentsline{toc}{chapter}{#1}%
@@ -36,28 +41,34 @@
 }
 
 \def\@makechapterhead#1{%
-	\if@mainmatter
-	{\parindent \z@ \raggedright \normalfont
-		\interlinepenalty\@M
-		\Large \bfseries \thechapter~~#1\par\nobreak
-		\vskip 2ex\@minus\parskip
-	}
-	\else
-	\if@appendix
-	{\parindent \z@ \raggedright \normalfont
-		\interlinepenalty\@M
-		\Large \bfseries \@chapapp{} \thechapter\space-\space#1\par\nobreak
-		\vskip 2ex\@minus\parskip
-	}
-	\else
+	\if@frontmatter
 	{\centering%
 		\interlinepenalty\@M
 		\Large \bfseries #1\par\nobreak
 		\vskip 2ex\@minus\parskip
 	}
 	\fi
+	\if@mainmatter
+	{\parindent \z@ \raggedright \normalfont
+		\interlinepenalty\@M
+		\Large \bfseries \thechapter~~#1\par\nobreak
+		\vskip 2ex\@minus\parskip
+	}
 	\fi
-
+	\if@backmatter
+	{\centering%
+		\interlinepenalty\@M
+		\Large \bfseries #1\par\nobreak
+		\vskip 2ex\@minus\parskip
+	}
+	\fi
+	\if@appendix
+	{\parindent \z@ \raggedright \normalfont
+		\interlinepenalty\@M
+		\Large \bfseries \@chapapp{} \thechapter\space-\space#1\par\nobreak
+		\vskip 2ex\@minus\parskip
+	}
+	\fi
 }
 
 \def\@makeschapterhead#1{%
@@ -81,7 +92,16 @@
 	\@dottedtocline{0}{0em}{1.8em}{\normalfont\bf\large{#1}}{\normalfont\bf\large#2}
 }
 
-\renewcommand\section{\@startsection {section}{1}{\z@}%
+\renewcommand\section{
+  \if@frontmatter
+	  \ClassError{ITA}{No sections at frontmatter}{Remove section}
+  \fi
+
+  \if@backmatter
+	  \ClassError{ITA}{No sections at backmatter}{Remove section}
+  \fi
+
+  \@startsection {section}{1}{\z@}%
   {\p@ \@plus \baselineskip \@minus \parskip}%
   {\p@ \@plus \baselineskip \@minus \parskip}%
   {\normalfont\large\bfseries}%
@@ -117,9 +137,9 @@
 	\else
 		\@restonecolfalse
 	\fi
-	\chapter*{\contentsname
-		\@mkboth{%
-			\MakeUppercase\contentsname}{\MakeUppercase\contentsname}}%
+	\chapter{\contentsname
+	  \@mkboth{%
+		  \MakeUppercase\contentsname}{\MakeUppercase\contentsname}}%
 	\vskip -1ex \@plus\parskip
 	\@starttoc{toc}%
 	\addtocontents{toc}{\protect\setlength{\parskip}{0pt}}%
@@ -132,7 +152,7 @@
 	\else
 		\@restonecolfalse
 	\fi
-	\chapter*{\listfigurename}%
+	\chapter{\listfigurename}%
 	\@mkboth{\MakeUppercase\listfigurename}%
 	{\MakeUppercase\listfigurename}%
 	\@starttoc{lof}\addtocontents{lof}{\protect\setlength{\parskip}{0pt}}%%
@@ -145,7 +165,7 @@
 	\else
 		\@restonecolfalse
 	\fi
-	\chapter*{\listtablename}%
+	\chapter{\listtablename}%
 	\@mkboth{%
 		\MakeUppercase\listtablename}%
 	{\MakeUppercase\listtablename}%

@@ -13,35 +13,20 @@
 	\let\and\temp@and%
 }
 
-\if@compatibility
-	\renewenvironment{titlepage}
-	{%
-		\cleardoublepage
-		\if@twocolumn
-			\@restonecoltrue\onecolumn
-		\else
-			\@restonecolfalse\newpage
-		\fi
-		\thispagestyle{empty}%
-	}{%
-		\if@restonecol\twocolumn \else \newpage \fi
-	}
-\else
-	\renewenvironment{titlepage}
-	{%
-		\cleardoublepage
-		\if@twocolumn
-			\@restonecoltrue\onecolumn
-		\else
-			\@restonecolfalse\newpage
-		\fi
-		\thispagestyle{empty}%
-	}{%
-		\if@restonecol\twocolumn \else \newpage \fi
-		\if@twoside\else
-		\fi
-	}
-\fi
+\renewenvironment{titlepage}
+{%
+	\clearpage%
+	\thispagestyle{empty}%
+	\cleardoublepage%
+	\if@twocolumn
+		\@restonecoltrue\onecolumn
+	\else
+		\@restonecolfalse\newpage
+	\fi
+	\thispagestyle{empty}%
+}{%
+	\if@restonecol\twocolumn \else \newpage \fi
+}
 
 \newenvironment{kwords}{%
 	\newcounter{kw}
