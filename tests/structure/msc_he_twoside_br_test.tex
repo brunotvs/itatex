@@ -1,10 +1,17 @@
-\documentclass[dsc,quali,twoside,openright,english]{ita}
+\documentclass{ita}
 
+\usepackage[brazilian,english]{babel}
 \usepackage{lipsum}
 
+\WorkType{esp}
+\SecrecyLevel{reserved}
+\program{PG}{EIA}[I]
+
 % Ltex: enabled=false
-\title{Dissertação de mestrado para ele}
+\title{Really long work title to test how the template works}
 \keywords{Keyword1 \and Keyword2 \and Keyword3}
+
+\CDU{Número da CDU}
 
 \author{he}{Fictitious}{Author}
 \streetaddress{Rua}{A street name}{XXX}
@@ -14,101 +21,39 @@
 \addressstate{São Paulo}{SP}
 \addresscode{12345-678}
 
-\program{MP}{Safety}[T]
+\author{she}{Fictitious}{Author2}
+\streetaddress{Rua}{A street name}{XXX}
+\addresscomplement{Apto.}{YY}
+\addressdistrict{A district name}
+\addresscity{São José dos Campos}
+\addressstate{São Paulo}{SP}
+\addresscode{12345-678}
 
 \chairperson{he}{prof}{dr}{Chairperson full name}{ITA}
 \advisor{she}{prof}{dr}{Advisor full name}{ITA}
-\coadvisor{he}{prof}{dr}{Coadvisor full name}{ITA}
+\advisor{he}{prof}{dr}{Advisor2 full name}{ITA}
+\coadvisor{she}{prof}{dr}{Coadvisor full name}{ITA}
+\coadvisor{she}{prof}{dr}{Coadvisor2 full name}{ITA}
 \internalmember{he}{prof}{dr}{First Internal Member}{ITA}
 \internalmember{she}{prof}{dr}{Second Internal Member}{ITA}
 \externalmember{he}{prof}{dr}{First External Member}{EXITA}
 \externalmember{she}{prof}{dr}{Second External Member}{EXITA}
+
+
+\subscriber{she}{prof}{dr}{Course Coordinator}{coor}{ITA}
+\subscriber{she}{prof}{dr}{Rector of Extension}{rece}{ITA}
+
 
 \abstract{brazilian}{Resumo \lipsum[1]}
 \abstract{english}{abstract \lipsum[2]}
 
 \registerdate{2026-08-21}
 \registernumber{DCTA/ITA/XX-XXX/2026}
-\regkeywords{Keyword1 \and Keyword2 \and Keyword3}
+\regkeywords{RegKeyword1 \and RegKeyword2 \and RegKeyword3}
 % Ltex: enabled=true
 
 \date{2026-07-15}
 
 \begin{document}
-\frontmatter
-\maketitle
-\makecip
-\makecommittee
-\printabstract{brazilian}
-\printabstract{english}
-
-\chapter{Agradecimentos}
-\lipsum[1]
-\listoffigures
-\listoftables
-\tableofcontents
-
-\mainmatter
-
-\chapter{Chapter title}
-\lipsum[1]
-\begin{figure}[htbp]
-	\begin{center}
-		\includegraphics[height=5cm]{example-image-a}
-	\end{center}
-	\caption{Figura de exemplo}
-\end{figure}
-
-\section{Section title}
-\lipsum[1]
-\subsection{Subsection title}
-\lipsum[1]
-\subsubsection{Subsubsection title}
-\lipsum[1]
-\begin{figure}[htbp]
-	\begin{center}
-		\includegraphics[height=5cm]{example-image-a}
-	\end{center}
-	\caption{Outra figura de exemplo}
-\end{figure}
-\paragraph{Paragraph title}
-\lipsum[1]
-\subparagraph{Subparagraph title}
-\lipsum[1]
-
-\begin{table}[htbp]
-	\centering\begin{tabular}{ccc}
-		\hline
-		Header & Header & Header \\
-		\hline
-		A      & B      & C      \\
-		1      & 2      & 3      \\
-		\hline
-	\end{tabular}
-	\caption{Exemplo de tabela}
-\end{table}
-
-\chapter{Another Chapter}
-\lipsum[1]
-
-\backmatter
-
-\chapter{\refname}
-
-\appendix
-
-\chapter{First appendix}
-\lipsum[1]
-\section{Appendix section}
-\lipsum[1]
-\chapter{Second appendix}
-
-\annex
-
-\chapter{First annex}
-\section{Annex section}
-\lipsum[1]
-
-\chapter{Second annex}
-
+\input{common_structure.tex}
 \end{document}

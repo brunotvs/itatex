@@ -1,7 +1,5 @@
 \ProvidesFile{register.tex}
 
-
-
 \newcommand{\makeregisterpage}{%
 	\singlespacing
 	\footnotesize
@@ -68,11 +66,16 @@
 						(\document@presentation@national)~\textbf{Nacional}\hspace{3ex}
 						(\document@presentation@international)~\textbf{Internacional}\hspace{1ex}}                          \\
 					\multicolumn{4}{p{15cm}}{%
-						ITA, São José dos Campos. Curso de \capitalisewords{\course}. Programa de Pós-Graduação
-						em \cipttext@course.
-						Orientador:~\advI@prof\ \advI@title\ \advI@name. Defesa em {\DTMsetstyle{ddmmyyyy}\DTMdate{\@date}}.
+						ITA, São José dos Campos. Curso de
+						\ifboolexpr{
+							test {\ifdefstring{\DocumentType}{tg}} or
+							test {\ifdefstring{\DocumentType}{esp}}
+						}{}{\course. }\@workcourse@in@program. %
+						\@advname: \@adv@plain@register%
+						\ifthenelse{\value{c@coadv}=0}{}{; \@coadvname: \@coadv@plain@register}. %
+						Defesa em {\DTMsetstyle{ddmmyyyy}\DTMdate{\@date}}. %
 						Publicada em \date@year.
-					}       \\
+					}                      \\
 					\hline
 
 					\multicolumn{4}{l}{$^{11.}$ \scriptsize RESUMO:}                                                           \\
@@ -96,4 +99,29 @@
 			\end{center}
 		\end{titlepage}
 	\end{otherlanguage}
+}
+
+
+\newcommand{\@adv@plain@register}[1][\relax]{%
+	\setcounter{\@i}{0}%
+	\whiledo{\value{\@i}<\value{c@adv}}{%
+		#1%
+		\stepcounter{\@i}%
+		\csname adv\Roman{\@i}@prof\endcsname\space%
+		\csname adv\Roman{\@i}@title\endcsname\space%
+		\csname adv\Roman{\@i}@name\endcsname%    
+		\ifthenelse{\value{c@adv}>\value{\@i}}{,\space}{}%
+	}%
+}
+
+\newcommand{\@coadv@plain@register}[1][\relax]{%
+	\setcounter{\@i}{0}%
+	\whiledo{\value{\@i}<\value{c@coadv}}{%
+		#1%
+		\stepcounter{\@i}%
+		\csname coadv\Roman{\@i}@prof\endcsname\space%
+		\csname coadv\Roman{\@i}@title\endcsname\space%
+		\csname coadv\Roman{\@i}@name\endcsname%    
+		\ifthenelse{\value{c@coadv}>\value{\@i}}{,\space}{}%
+	}%
 }

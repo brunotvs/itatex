@@ -1,4 +1,3 @@
-\ProvidesFile{eng.def}[2026/07/31 English localization for ITA class]
 \addto\captionsenglish{%
 	\def\ENG@AER{Aeronautical Engineering}
 	\def\ENG@AER@@{\empty}
@@ -74,12 +73,12 @@
 	\def\MP@PROFNIT{Intellectual Property and Technology Transfer for Innovation}
 	\def\MP@PROFNIT@@{\empty}
 	%
-	\def\@PE{Specialization Program}
+	\def\@PE{Specialization}
 	%
 	\def\PE@Safety{Aviation Safety and Continuing Airworthiness}
 	\def\PE@Safety@@{\empty}
 	%
-	\def\@CE{Specialization Course}
+	\def\@CE{Specialization}
 	%
 	\def\CE@AAE{Electromagnetic Environment Analysis}
 	\def\CE@AAE@@{\empty}

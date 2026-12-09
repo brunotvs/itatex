@@ -11,20 +11,20 @@
 		\if@mainmatter
 			\refstepcounter{chapter}%
 			\typeout{\thechapter.}%
-			\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+			\addcontentsline{toc}{chapter}{\normalsize\protect\numberline{\thechapter}\MakeUppercase{#1}}%
 		\fi
 
 		\if@backmatter
-			\addcontentsline{toc}{chapter}{#1}%
+			\addcontentsline{toc}{chapter}{\normalsize\MakeUppercase{#1}}%
 		\fi
 
 		\if@appendix
 			\refstepcounter{chapter}%
 			\typeout{\thechapter.}%
-			\addcontentsline{toc}{chapter}{\protect\numberline{\@chapapp{} \thechapter~-}#1}%
+			\addcontentsline{toc}{chapter}{\normalsize\protect\numberline{\MakeUppercase{\@chapapp{}} \thechapter~-}\MakeUppercase{#1}}%
 		\fi
 	\else
-		\addcontentsline{toc}{chapter}{#1}%
+		\addcontentsline{toc}{chapter}{\normalsize\MakeUppercase{#1}}%
 	\fi
 	\chaptermark{#1}%
 	\addtocontents{lof}{\protect\addvspace{10\p@}}%

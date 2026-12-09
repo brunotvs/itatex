@@ -1,5 +1,4 @@
 \ProvidesFile{eng.def}[2026/07/31 English localization for ITA class]
-\RequirePackage{etoolbox}
 
 % ==============================================================================
 % 1. DICTIONARY & VOCABULARY (\captionsenglish)
@@ -39,10 +38,12 @@
 	\def\memi@she{Internal Member}%
 	\def\meme@he{External Member}%
 	\def\meme@she{External Member}%
-	\def\rec@she{Pro-Rector of Graduate Courses}%
-	\def\rec@he{Pro-Rector of Graduate Courses}%
-	\def\coor@she{Course Coordinator of \@workcourse}%
-	\def\coor@he{Course Coordinator of \@workcourse}%
+	\def\recp@she{Pro-Rector of Graduate Courses}%
+	\def\recp@he{Pro-Rector of Graduate Courses}%
+	\def\rece@he{Pró-Rector of Extension and Cooperation}%
+	\def\rece@she{Pró-Rector of Extension and Cooperation}%
+	\def\coor@she{Course Coordinator of \@workprogram}%
+	\def\coor@he{Course Coordinator of \@workprogram}%
 	%
 	% --- English Grammar Overrides ---
 	% (English lacks gendered nouns, so we simplify Portuguese structural needs)
@@ -54,6 +55,7 @@
 	\def\a@o@m@p{the}%
 	\def\a@o@f@s{the}%
 	\def\a@o@f@p{the}%
+	\def\@deangrad{Dean of Graduate Studies}
 	%
 	% --- Library & CIP Strings ---
 	\def\ciphead{Cataloging-in-Publication Data\\ Documentation and Information Division}%
@@ -63,16 +65,8 @@
 	%
 	\def\@fieldof{Field of \@workarea}%
 	%
-	\def\cipttext@course{
-		\@workprogram%
-		\if\@workarea\empty%
-			\relax
-		\else
-			. \@fieldof%
-		\fi
-	}%
 	\def\ciprights@type{\expandafter\MakeUppercase\worklevel}%
-	\def\cipref@work{\expandafter\MakeUppercase\worklevel{}}%
+	\def\cipref@work{\expandafter\MakeUppercase\worklevel{} (\course{} em \@workprogram{})}%
 	%
 	% --- Contextual Vocabulary (Based on Document Type) ---
 	\ifdefstring{\DocumentType}{tg}{%
@@ -83,10 +77,25 @@
 		\def\worklevel{Final Paper}%
 		\def\tgtitletext{Final Paper}%
 		\def\titletext{\tgtitletext}%
-		\def\tgcoursetext{Course of \@workcourse}%
+		\def\tgcoursetext{Course of \@workprogram}%
 		\def\ciprights@type{\course}%
-		\def\cipref@work{Final Paper}%
+		\def\cipref@work{Final Paper (\course{} em \@workprogram{})}%
 		\def\committeetext{This publication was accepted like Final Work of Undergraduation Study}%
+	}{}%
+	%
+	% --- ESP ---
+	\ifdefstring{\DocumentType}{esp}{%
+		\ifdefstring{\AuthorGender}{he}{\def\authortitle{Engineer}}{}%
+		\ifdefstring{\AuthorGender}{she}{\def\authortitle{Engineer}}{}%
+		\def\course{Specialization}%
+		\def\this@worklevel{this}%
+		\def\worklevel{Final Paper}%
+		\def\tgtitletext{\worklevel{} in \@program@area{~-~}}%
+		\def\titletext{\tgtitletext}%
+		\def\tgcoursetext{Specialization in \@workprogram}%
+		\def\ciprights@type{\course}%
+		\def\cipref@work{Final Paper (Lato Sensu)}%
+		\def\committeetext{This publication was accepted like Final Work of Specialization in \@program@area{, }}%
 	}{}%
 	%
 	\ifdefstring{\DocumentType}{msc}{%
@@ -126,24 +135,15 @@
 \addto\extrasenglish{%
 	%
 	% --- Complex Title Builders ---
-	\def\titletext@courseandarea{%
-		\@workprogram%
-		\if\@workarea\empty%
-			\relax
-		\else%
-			, \@fieldof%
-		\fi
-	}%
-	%
-	\def\@workcourse@in@program{\@workcourse{} in \@workprogram}
+	\def\@workcourse@in@program{\@workcourse{} in \@workprogram}%
 	%
 	\def\titletext{%
 		\if@qualifying%
 			\@qualifying{} presented%
 		\else%
-			\worklevel{} presented to the Office of the Dean of Graduate Studies of the \ITA%
+			\worklevel{} presented to the Office of the \@deangrad{} of the \ITA%
 		\fi{} %
-		in partial fulfillment of the requirements for the degree of \authortitle{} in the \@workcourse{} in \titletext@courseandarea{}.%
+		in partial fulfillment of the requirements for the degree of \authortitle{} in the \@workcourse{} in \@program@area{, }.%
 	}%
 	%
 	\def\aprovedtext{\expandafter\MakeUppercase\worklevel{} approved in its final version by the signatories below:}%
@@ -162,11 +162,11 @@
 	}
 	%
 	\def\ciptext{%
-		\expandafter\MakeUppercase\worklevel{} of \course{} - Course of \cipttext@course{} - \ITA, \date@year. \@advname: \adv@plain. \ifnum\value{c@coadv}=0 \else\@coadvname: \adv@plain.\fi%
+		\expandafter\MakeUppercase\worklevel{} of \course{} - Course of \@program@area{. } - \ITA, \date@year. \@advname: \adv@plain. \ifnum\value{c@coadv}=0 \else\@coadvname: \adv@plain.\fi%
 	}
 	%
 	\def\cipref{%
-		\authors@ref. \textbf{\@title}. \date@year. \pageref{itatex:DocumentEnd}p. \cipref@work{} (\course{} in \@workprogram{}) - \ITA, \city, \date@year.%
+		\authors@ref. \textbf{\@title}. \date@year. \pageref{itatex:DocumentEnd}p. \cipref@work{} - \ITA, \city, \date@year.%
 	}
 }
 % vi: set filetype=tex:

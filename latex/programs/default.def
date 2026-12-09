@@ -79,12 +79,12 @@
 \def\MP@PROFNIT{Propriedade Intelectual e Transferência de Tecnologia para a Inovação}
 \def\MP@PROFNIT@@{\empty}
 
-\def\@PE{Programa de Especialização}
+\def\@PE{Especialização}
 
 \def\PE@Safety{Segurança de Aviação e Aeronavegabilidade Continuada}
 \def\PE@Safety@@{\empty}
 
-\def\@CE{Curso de Especialização}
+\def\@CE{Especialização}
 
 \def\CE@AAE{Análise de Ambiente Eletromagnético}
 \def\CE@AAE@@{\empty}

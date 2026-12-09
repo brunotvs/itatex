@@ -31,6 +31,15 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ita}[2019/10/07 ITA class for scientific documents]
 
+\newcommand{\@program@area}[1]{%
+	\@workprogram%
+	\if\@workarea\empty%
+		\relax
+	\else
+		#1\@fieldof%
+	\fi
+}%
+
 \newcommand{\ita@pagelimit}{9999}
 \newcommand{\DocumentType}{\relax}
 \newcommand{\AuthorGender}{\relax}
@@ -42,58 +51,88 @@
 \newcommand{\setpagelimit}[1]{\renewcommand{\ita@pagelimit}{#1}}
 \newcommand{\@presentedas}{\worklevel}
 
+\def\documenttype@tg{tg}
+\def\covertype@tg{tg}
+\def\classificationtype@tg{TC}
+
+\def\documenttype@msc{msc}
+\def\covertype@msc{thesis}
+\def\classificationtype@msc{DM}
+
+\def\documenttype@dsc{dsc}
+\def\covertype@dsc{thesis}
+\def\classificationtype@dsc{TD}
+
+\def\documenttype@msp{msp}
+\def\covertype@msp{thesis}
+\def\classificationtype@msp{DM}
+
+\def\documenttype@esp{esp}
+\def\covertype@esp{tcc}
+\def\classificationtype@esp{TC}
+
+\newcommand{\WorkType}[1]{
+	\edef\DocumentType{\@nameuse{documenttype@#1}}%
+	\edef\CoverType{\@nameuse{covertype@#1}}%
+	\edef\ClassificationType{\@nameuse{classificationtype@#1}}
+}
+
 \newif\if@qualifying \@qualifyingfalse
+\newcommand{\qualifying}{
+	\@qualifyingtrue
+	\renewcommand{\CoverType}{quali}
+}
+
 \DeclareOption{tg}{%
-	\renewcommand{\DocumentType}{tg}%
-	\renewcommand{\CoverType}{tg}%
-	\renewcommand{\ClassificationType}{TC}
+	\WorkType{tg}
+}
+
+\DeclareOption{esp}{%
+	\WorkType{esp}
 }
 
 \DeclareOption{msc}{%
-	\renewcommand{\DocumentType}{msc}%
-	\renewcommand{\CoverType}{thesis}%
-	\renewcommand{\ClassificationType}{DM}
+	\WorkType{msc}
 }
 
 \DeclareOption{dsc}{%
-	\renewcommand{\DocumentType}{dsc}%
-	\renewcommand{\CoverType}{thesis}%
-	\renewcommand{\ClassificationType}{TD}
+	\WorkType{dsc}
 }
 
 \DeclareOption{msp}{%
-	\renewcommand{\DocumentType}{msp}%
-	\renewcommand{\CoverType}{thesis}%
-	\renewcommand{\ClassificationType}{DM}
+	\WorkType{msp}
 }
-
 
 \DeclareOption{quali}{%
 	\@qualifyingtrue
 	\renewcommand{\CoverType}{quali}
 }
 
+\newcommand{\DefineSecrecyLevels}{
+	\def\itatex@secrecylevel@ostensive{~\ ~}
+	\def\itatex@secrecylevel@reserved{~\ ~}
+	\def\itatex@secrecylevel@secret{~\ ~}
+}
+\DefineSecrecyLevels
 
-\newcommand{\itatex@secrecylevel@ostensive}{~\ ~}
-\newcommand{\itatex@secrecylevel@reserved}{~\ ~}
-\newcommand{\itatex@secrecylevel@secret}{~\ ~}
+\newcommand{\SecrecyLevel}[1]{
+	\DefineSecrecyLevels
+	\@ifundefined{itatex@secrecylevel@#1}{\ClassError{ita}{There is no secrecy level ``#1''. Use one of ``ostensive'', ``reserved'', or ``secret''}{Check available secrecy levels}}{}
+	\@namedef{itatex@secrecylevel@#1}{~X~}
+}
+
 \DeclareOption{ostensive}{%
-	\renewcommand{\itatex@secrecylevel@ostensive}{~X~}
-	\renewcommand{\itatex@secrecylevel@reserved}{~\ ~}
-	\renewcommand{\itatex@secrecylevel@secret}{~\ ~}
+	\DefineSecrecyLevels
+	\SecrecyLevel{ostensive}
 }
 \DeclareOption{reserved}{%
-	\renewcommand{\itatex@secrecylevel@ostensive}{~\ ~}
-	\renewcommand{\itatex@secrecylevel@reserved}{~X~}
-	\renewcommand{\itatex@secrecylevel@secret}{~\ ~}
+	\DefineSecrecyLevels
+	\SecrecyLevel{reserved}
 }
 \DeclareOption{secret}{%
-	\renewcommand{\itatex@secrecylevel@ostensive}{~\ ~}
-	\renewcommand{\itatex@secrecylevel@reserved}{~\ ~}
-	\renewcommand{\itatex@secrecylevel@secret}{~X~}
+	\DefineSecrecyLevels
+	\SecrecyLevel{secret}
 }
-
-
 
 \DeclareOption*{%
 	\PassOptionsToClass{\CurrentOption}{book}
@@ -104,26 +143,24 @@
 
 \LoadClass[a4paper,12pt]{book}
 
+\PassOptionsToPackage{brazilian}{babel}
+\PassOptionsToPackage{portuges}{datetime2}
+
 \RequirePackage{array}
-\RequirePackage{babel}
 \RequirePackage{bookmark}
 \RequirePackage{calc}
 \RequirePackage{caption}
-\RequirePackage{datetime2}
 \RequirePackage{emptypage}
+\RequirePackage{etoolbox}
 \RequirePackage{fancyhdr}
 \RequirePackage{float}
-\RequirePackage{graphicx}
 \RequirePackage{ifthen}
-\RequirePackage{lastpage}
 \RequirePackage{mfirstuc}
 \RequirePackage{setspace}
 \RequirePackage{tikzpagenodes}
 \RequirePackage{tikz}
 \RequirePackage{xparse}
 
-\RequireDateTimeModule{portuges}
-\DTMsetup{useregional}
 
 \hypersetup{hidelinks}
 
@@ -211,15 +248,7 @@
 
 
 \InputIfFileExists{programs/default.def}{}{}
-\InputIfFileExists{programs/pt-br.def}{}{}
-\InputIfFileExists{programs/eng.def}{}{}
 
-\InputIfFileExists{texts/default.def}{}{}
-\InputIfFileExists{texts/pt-br.def}{}{}
-\InputIfFileExists{texts/eng.def}{}{}
-
-
-\InputIfFileExists{coverpages/\CoverType.tex}{}{}
 \InputIfFileExists{coverpages/cip.tex}{}{}
 \InputIfFileExists{coverpages/register.tex}{}{}
 
@@ -275,7 +304,7 @@
 		\ClassError{ita}{First argument must be 'he' or 'she', was #2 instead}{}
 	}
 
-	\ifthenelse{\(\equal{\AuthorGender}{she} \AND \equal{#2}{he}\)}{
+	\ifthenelse{\equal{\AuthorGender}{he}}{
 		\renewcommand{\AuthorGender}{he}
 	}{
 		\renewcommand{\AuthorGender}{#2}
@@ -416,6 +445,15 @@
 % \subscriber{f or m [gender]}{prof or blank}{d or m [title]}
 %           {name}{adv or coadv or rec}
 \newcounter{c@subs}\setcounter{c@subs}{0}
+\newcommand{\subscriber}[6]{%
+	\def\subs@prof{\csname #2@#1\endcsname}%
+	\def\subs@title{\csname #3@#1\endcsname}%
+	\def\subs@name{#4}
+	\def\subs@text{\csname #5@#1\endcsname}%
+	\def\subs@inst{#6}%
+	\@addsubscriber{#1}{#2}{#3}{#4}{#5}{#6}
+}
+
 \newcommand{\@addsubscriber}[6]{%
 	\stepcounter{c@subs}
 	\expandafter\def\csname subs\Roman{c@subs}@prof\endcsname{\csname #2@#1\endcsname}%
@@ -425,8 +463,14 @@
 	\expandafter\def\csname subs\Roman{c@subs}@inst\endcsname{#6}%
 }
 
+\newcommand{\AdvisorGender}{she}
 \newcounter{c@adv}\setcounter{c@adv}{0}
 \newcommand{\advisor}[5]{%
+	\ifthenelse{\equal{\AdvisorGender}{he}}{
+		\renewcommand{\AdvisorGender}{he}
+	}{
+		\renewcommand{\AdvisorGender}{#1}
+	}
 	\@addadvisor{#1}{#2}{#3}{#4}{#5}%
 	\@addsubscriber{#1}{#2}{#3}{#4}{adv}{#5}%
 	\@addmember{#1}{#2}{#3}{#4}{adv}{#5}%
@@ -452,8 +496,14 @@
 	}%
 }
 
+\newcommand{\CoadvisorGender}{she}
 \newcounter{c@coadv}\setcounter{c@coadv}{0}
 \newcommand{\coadvisor}[5]{%
+	\ifthenelse{\equal{\CoadvisorGender}{he}}{
+		\renewcommand{\CoadvisorGender}{he}
+	}{
+		\renewcommand{\CoadvisorGender}{#1}
+	}
 	\@addcoadvisor{#1}{#2}{#3}{#4}{#5}%
 	\@addsubscriber{#1}{#2}{#3}{#4}{coadv}{#5}%
 	\@addmember{#1}{#2}{#3}{#4}{adv}{#5}%
@@ -543,31 +593,48 @@
 }
 \newcommand{\registernumber@number}{\empty}
 
-\AtBeginDocument{%
-	\@ifpackageloaded{biblatex}{%
-		\setlength{\bibnamesep}{0ex}%
-		\setlength{\bibparsep}{-1.5ex}
 
-		\defbibheading{bibliography}[\refname]{%
-			\chapter*{#1}%
-			\addcontentsline{toc}{chapter}{#1}%
-			\markboth{\MakeUppercase#1}{\MakeUppercase#1}
-			\vspace{-\itemsep}
-		}
-	}{}
+\AtEndPreamble{
+	\makeatletter
+	\InputIfFileExists{coverpages/\CoverType.tex}{}{}
+	\makeatother
 
-	\defauthor@a \defa@o
+	\defauthor@a
+	\defa@o
+
+	\@ifpackageloaded{babel}{}
+	{
+		\RequirePackage{babel}
+	}%
+
+	\@ifpackageloaded{datetime2}{}
+	{
+		\RequirePackage{datetime2}
+
+		\DTMsetup{useregional}
+	}
+
 	\newcommand{\itatex@date}{\DTMdate{\@date}}
 	\DTMsavedate{itatexdate}{\@date}
 	\newcommand{\date@year}{\DTMfetchyear{itatexdate}}
-	\pagestyle{plain}
 
+	\@for\ita@lang:=\bbl@loaded\do{%
+		\makeatletter
+		\InputIfFileExists{texts/ita-\ita@lang.def}{}{}%
+		\InputIfFileExists{programs/programs-\ita@lang.def}{}{}%
+		\makeatother
+	}%
+
+}
+
+\AtBeginDocument{%
+	\pagestyle{plain}
 
 	\newcounter{c@mainpages}
 	\setcounter{c@mainpages}{\numexpr\getpagerefnumber{itatex:BeginMainMatter}-\getpagerefnumber{itatex:BeginBackMatter}}
 	\ifnum\value{c@mainpages}>\ita@pagelimit\relax
 		\ClassWarningNoLine{ita}{Relatorio com \the\ita@textpages\space paginas textuais
-			(Introducao ate Conclusao). O limite e \ita@pagelimit}%
+			Introducao ate Conclusao. O limite e \ita@pagelimit}%
 	\fi
 }
 

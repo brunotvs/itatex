@@ -7,4 +7,4 @@ $pdflatex = "lualatex --shell-escape -synctex=1 -interaction=nonstopmode -file-l
 $out_dir = "build";
 $aux_dir = "build/";
 
-ensure_path('TEXINPUTS', '../../latex/')
+ensure_path('TEXINPUTS', '../../latex//')

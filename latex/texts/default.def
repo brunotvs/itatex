@@ -1,7 +1,8 @@
-\ProvidesFile{default.def}[2026/07/31 Portuguese (Brazil) localization for ITA class]
-\RequirePackage{etoolbox}
+\ProvidesFile{default.def}
+
 
 % --- Static Proper Nouns, Locations & Defaults ---
+%
 \def\refname{Referências}%
 \def\listacronymname{Lista de Abreviaturas e Siglas}%
 \def\listsymbolname{Lista de Símbolos}%
@@ -34,10 +35,12 @@
 \def\memi@she{Membro Interno}%
 \def\meme@he{Membro Externo}%
 \def\meme@she{Membro Externo}%
-\def\rec@she{Pró-Reitora de Pós-Graduação}%
-\def\rec@he{Pró-Reitor de Pós-Graduação}%
-\def\coor@she{Coordenadora do Curso de \@workcourse}%
-\def\coor@he{Coordenador do Curso de \@workcourse}%
+\def\recp@she{Pró-Reitora de Pós-Graduação}%
+\def\recp@he{Pró-Reitor de Pós-Graduação}%
+\def\rece@she{Pró-Reitora de Extensão e Cooperação}%
+\def\rece@he{Pró-Reitor de Extensão e Cooperação}%
+\def\coor@she{Coordenadora do Curso de \@workprogram}%
+\def\coor@he{Coordenador do Curso de \@workprogram}%
 %
 % --- Grammar Building Blocks ---
 \def\author@m@s{autor}%
@@ -48,6 +51,7 @@
 \def\a@o@m@p{os}%
 \def\a@o@f@s{a}%
 \def\a@o@f@p{as}%
+\def\@deangrad{Pr{\'o}-Reitoria de P{\'o}s-Gradua{\c{c}}{\~a}o}
 %
 % --- Library & CIP Strings ---
 \def\ciphead{Dados Internacionais de Catalogação na Publicação (CIP)\\ Divisão de Informação e Documentação}%
@@ -55,66 +59,69 @@
 \def\ciprightsname{Cessão de direitos}%
 \def\ciptitle{T{\'i}tulo}%
 %
-\def\cipttext@course{%
-	\@workprogram%
-	\if\@workarea\empty%
-		\relax
-	\else
-		. Área de \@workarea%
-	\fi
-}%
-\def\ciprights@type{\expandafter\MakeUppercase\worklevel}%
-\def\cipref@work{\expandafter\MakeUppercase\worklevel{}}%
+\def\@fieldof{Área de \@workarea}%
+%
+\def\ciprights@type{\worklevel}%
+\def\cipref@work{\expandafter\MakeUppercase\worklevel{} (\course{} em \@workprogram{})}%
 %
 % --- Contextual Vocabulary (Based on Document Type) ---
 % --- TG ---
 \ifdefstring{\DocumentType}{tg}{%
-	\ifdefstring{\AuthorGender}{he}{\def\authortitle{engenheiro}}{}%
-	\ifdefstring{\AuthorGender}{she}{\def\authortitle{engenheira}}{}%
-	\def\course{gradua{\c{c}}{\~a}o}%
+	\ifdefstring{\AuthorGender}{he}{\def\authortitle{Engenheiro}}{}%
+	\ifdefstring{\AuthorGender}{she}{\def\authortitle{Engenheira}}{}%
+	\def\course{Gradua{\c{c}}{\~a}o}%
 	\def\this@worklevel{deste}%
-	\def\worklevel{trabalho}%
-	\def\tgtitletext{\expandafter\MakeUppercase\worklevel{} de \course}%
+	\def\worklevel{Trabalho}%
+	\def\tgtitletext{\worklevel{} de \course}%
 	\def\titletext{\tgtitletext}%
-	\def\tgcoursetext{Curso de \@workcourse}%
+	\def\tgcoursetext{Curso de \@workprogram}%
 	\def\ciprights@type{\course}%
-	\def\cipref@work{Trabalho de Conclusão de Curso}%
+	\def\cipref@work{Trabalho de Conclusão de Curso (\course{} em \@workprogram{})}%
 	\def\committeetext{Essa publicação foi aceita como Relatório Final de Trabalho de Graduação}%
+}{}%
+%
+% --- ESP ---
+\ifdefstring{\DocumentType}{esp}{%
+	\ifdefstring{\AuthorGender}{he}{\def\authortitle{Engenheiro}}{}%
+	\ifdefstring{\AuthorGender}{she}{\def\authortitle{Engenheira}}{}%
+	\def\course{Curso}%
+	\def\this@worklevel{deste}%
+	\def\worklevel{Trabalho de Conclusão}%
+	\def\tgtitletext{\worklevel{} de \course{} em \@program@area{~-~}}%
+	\def\titletext{\tgtitletext}%
+	\def\tgcoursetext{Curso de \@workprogram}%
+	\def\ciprights@type{\course}%
+	\def\cipref@work{Trabalho de Conclusão de Curso (Lato Sensu)}%
+	\def\committeetext{Essa publicação foi aceita como Relatório Final de Trabalho de Conclusão de Curso em \@program@area{, }}%
 }{}%
 %
 % --- MSC ---
 \ifdefstring{\DocumentType}{msc}{%
-	\ifdefstring{\AuthorGender}{he}{\def\authortitle{mestre}}{}%
-	\ifdefstring{\AuthorGender}{she}{\def\authortitle{mestra}}{}%
-	\def\course{mestrado}%
+	\ifdefstring{\AuthorGender}{he}{\def\authortitle{Mestre em Ciências}}{}%
+	\ifdefstring{\AuthorGender}{she}{\def\authortitle{Mestra em Ciências}}{}%
+	\def\course{Mestrado}%
 	\def\this@worklevel{desta}%
-	\def\worklevel{disserta{\c{c}}{\~a}o}%
-	\def\workknowledge{Ciência}
-	\def\titletext{\latotitletext}%
+	\def\worklevel{Disserta{\c{c}}{\~a}o}%
 	\def\committeetext{Composi{\c{c}}{\~a}o da Banca Examinadora}%
 }{}%
 %
 % --- DSC ---
 \ifdefstring{\DocumentType}{dsc}{%
-	\ifdefstring{\AuthorGender}{he}{\def\authortitle{doutor}}{}%
-	\ifdefstring{\AuthorGender}{she}{\def\authortitle{doutora}}{}%
-	\def\course{doutorado}%
+	\ifdefstring{\AuthorGender}{he}{\def\authortitle{Doutor em Ciências}}{}%
+	\ifdefstring{\AuthorGender}{she}{\def\authortitle{Doutora em Ciências}}{}%
+	\def\course{Doutorado}%
 	\def\this@worklevel{desta}%
-	\def\worklevel{tese}%
-	\def\workknowledge{Ciência}
-	\def\titletext{\latotitletext}%
+	\def\worklevel{Tese}%
 	\def\committeetext{Composi{\c{c}}{\~a}o da Banca Examinadora}%
 }{}%
 %
 % --- MSP ---
 \ifdefstring{\DocumentType}{msp}{%
-	\ifdefstring{\AuthorGender}{he}{\def\authortitle{mestre}}{}%
-	\ifdefstring{\AuthorGender}{she}{\def\authortitle{mestra}}{}%
-	\def\course{mestrado}%
+	\ifdefstring{\AuthorGender}{he}{\def\authortitle{Mestre em Engenharia}}{}%
+	\ifdefstring{\AuthorGender}{she}{\def\authortitle{Mestra em Engenharia}}{}%
+	\def\course{Mestrado}%
 	\def\this@worklevel{desta}%
-	\def\worklevel{disserta{\c{c}}{\~a}o}%
-	\def\workknowledge{Engenharia}
-	\def\titletext{\strictotitletext}%
+	\def\worklevel{Disserta{\c{c}}{\~a}o}%
 	\def\committeetext{Composi{\c{c}}{\~a}o da Banca Examinadora}%
 }{}%
 
@@ -122,32 +129,29 @@
 % 2. LOGIC, MACROS & LAYOUT (\extrasbrazil)
 % ==============================================================================
 % --- Complex Title Builders ---
-
-\def\titletext@courseandarea{
-	\@workprogram%
-	\if\@workarea\empty%
-		\relax
-	\else
-		, Área de \@workarea%
-	\fi
-}
+%
 %
 \def\@workcourse@in@program{\@workcourse{} em \@workprogram}
-%
-\def\qualititletext{
-	Exame de qualificação submetida à avaliação, como requisito parcial para a obtenção do título de
-}%
 %
 \def\titletext{%
 	\if@qualifying%
 		\@qualifying{} submetido à avaliação%
 	\else%
-		\worklevel{} apresentada {\`a} Pr{\'o}-Reitoria de P{\'o}s-Gradua{\c{c}}{\~a}o do \ITA%
+		\worklevel{} apresentada {\`a} \@deangrad{} do \ITA%
 	\fi, %
-	como parte dos requisitos para obten{\c{c}}{\~a}o do t{\'i}tulo de \authortitle{} no \@workcourse{} em \titletext@courseandarea{}.%
+	como parte dos requisitos para obten{\c{c}}{\~a}o do t{\'i}tulo de \authortitle{} no \@workcourse{} em \@program@area{, }.%
 }%
 %
 \def\aprovedtext{\expandafter\MakeUppercase\worklevel{} aprovada em sua vers\~{a}o final pelos abaixo assinados:}%
+%
+% --- Grammar Logic Macros (Dynamic Articles) ---
+\def\defa@o{%
+	\ifdefstring{\AuthorGender}{he}{%
+		\ifnum\value{c@author}=1 \def\a@o{o}\else \def\a@o{os}\fi
+	}{%
+		\ifnum\value{c@author}=1 \def\a@o{a}\else \def\a@o{as}\fi
+	}%
+}%
 %
 % --- Counter-based Logic Macros ---
 \def\@advname{\ifnum\value{c@adv}=1 Orientador\else Orientadores\fi}%
@@ -159,14 +163,14 @@
 	\footnotesize{T{\'I}TULO DO TRABALHO: }\normalsize\@title\\
 	\footnotesize{TIPO DO TRABALHO/ANO: }\normalsize\ciprights@type{}/\date@year\\
 	\vspace{2ex}\\
-	\noindent{\'E} cedida ao \ITA{} permiss{\~a}o para reproduzir c{\'o}pias \this@worklevel{} \worklevel{} de \course{} e para emprestar e vender c{\'o}pias somente para prop{\'o}sios acad{\^e}micos e cient{\'i}ficos. \expandafter\MakeUppercase \a@o{} \author@a{} reserva\ifnum\value{c@author}>1 m\fi{} outros direitos de publica{\c{c}}{\~a}o e nenhuma parte dest\ifdefstring{\DocumentType}{tg}{e}{a} \worklevel{} pode ser reproduzida sem a autoriza{\c{c}}{\~a}o d\a@o{} \author@a{}.%
+	\noindent{\'E} cedida ao \ITA{} permiss{\~a}o para reproduzir c{\'o}pias \this@worklevel{} \worklevel{} de \course{} e para emprestar e vender c{\'o}pias somente para prop{\'o}sios acad{\^e}micos e cient{\'i}ficos. \MFUsentencecase{\a@o{}} \author@a{} reserva\ifnum\value{c@author}>1 m\fi{} outros direitos de publica{\c{c}}{\~a}o e nenhuma parte dest\ifdefstring{\DocumentType}{tg}{e}{a} \worklevel{} pode ser reproduzida sem a autoriza{\c{c}}{\~a}o d\a@o{} \author@a{}.%
 }%
 %
 \def\ciptext{%
-	\expandafter\MakeUppercase\worklevel{} de \course{} - Curso de \cipttext@course{} - \ITA, \date@year. \@advname: \adv@plain. \ifnum\value{c@coadv}=0 \else\@coadvname: \coadv@plain.\fi%
+	\expandafter\MakeUppercase\worklevel{} de \course{} - Curso de \@program@area{. } - \ITA, \date@year. \@advname: \adv@plain. \ifnum\value{c@coadv}=0 \else\@coadvname: \coadv@plain.\fi%
 }%
 %
 \def\cipref{%
-	\authors@ref. \textbf{\@title}. \date@year. \pageref{itatex:DocumentEnd}f. \cipref@work{} (\course{} em \@workcourse{}) - \ITA, \city, \date@year.%
+	\authors@ref. \textbf{\@title}. \date@year. \pageref{itatex:DocumentEnd}f. \cipref@work{} (\course{} em \@workprogram{}) - \ITA, \city, \date@year.%
 }%
 % vi: set filetype=tex:
