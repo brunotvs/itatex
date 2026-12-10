@@ -195,11 +195,12 @@
 		\footnotesize{T{\'I}TULO DO TRABALHO: }\normalsize\@title\\
 		\footnotesize{TIPO DO TRABALHO/ANO: }\normalsize\ciprights@type{}/\date@year\\
 		\vspace{2ex}\\
-		\noindent{\'E} cedida ao \ITA{} permiss{\~a}o para reproduzir c{\'o}pias \MakeLowercase{\this@worklevel{} \worklevel{} de \course{}} e para emprestar e vender c{\'o}pias somente para prop{\'o}sios acad{\^e}micos e cient{\'i}ficos. \MFUsentencecase{\a@o{}} \author@a{} reserva\ifnum\value{c@author}>1 m\fi{} outros direitos de publica{\c{c}}{\~a}o e nenhuma parte dest\ifdefstring{\DocumentType}{tg}{e}{a} \worklevel{} pode ser reproduzida sem a autoriza{\c{c}}{\~a}o d\a@o{} \author@a{}.%
+		\noindent{\'E} cedida ao \ITA{} permiss{\~a}o para reproduzir c{\'o}pias \MakeLowercase{\this@worklevel{} \worklevel{} de \course{}} e para emprestar e vender c{\'o}pias somente para prop{\'o}sios acad{\^e}micos e cient{\'i}ficos. \MFUsentencecase{\a@o{}} \author@a{} reserva\ifnum\value{c@author}>1 m\fi{} outros direitos de publica{\c{c}}{\~a}o e nenhuma parte \MakeLowercase{\this@worklevel{} \worklevel{}} pode ser reproduzida sem a autoriza{\c{c}}{\~a}o d\a@o{} \author@a{}.%
 	}%
 	%
 	\def\ciptext{%
-		\expandafter\MakeUppercase\worklevel{} de \course{} - Curso de \@program@area{. } - \ITA, \date@year. \@advname: \adv@plain. \ifnum\value{c@coadv}=0 \else\@coadvname: \coadv@plain.\fi%
+		\expandafter\MakeUppercase\worklevel{} de \course{} - Curso de \@program@area{. } - \ITA, \date@year. \@advname: \adv@plain.%
+		\ifnum\value{c@coadv}=0\else\@coadvname: \coadv@plain.\fi%
 	}%
 	%
 	\def\cipref{%
