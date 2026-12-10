@@ -66,11 +66,11 @@
 						(\document@presentation@national)~\textbf{Nacional}\hspace{3ex}
 						(\document@presentation@international)~\textbf{Internacional}\hspace{1ex}}                          \\
 					\multicolumn{4}{p{15cm}}{%
-						ITA, São José dos Campos. Curso de
+						ITA, São José dos Campos. %
 						\ifboolexpr{
 							test {\ifdefstring{\DocumentType}{tg}} or
 							test {\ifdefstring{\DocumentType}{esp}}
-						}{}{\course. }\@workcourse@in@program. %
+						}{}{Curso de \course. }\@workcourse@in@program. %
 						\@advname: \@adv@plain@register%
 						\ifthenelse{\value{c@coadv}=0}{}{; \@coadvname: \@coadv@plain@register}. %
 						Defesa em {\DTMsetstyle{ddmmyyyy}\DTMdate{\@date}}. %
