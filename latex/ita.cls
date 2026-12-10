@@ -363,52 +363,38 @@
 	\@addaddress{#1}
 }
 
-\newcounter{c@streetaddress} \setcounter{c@streetaddress}{0}
 \newcommand{\streetaddress}[3]{
-	\stepcounter{c@streetaddress}%
-	\expandafter\def\csname @streetaddress@type\Roman{c@streetaddress}\endcsname{#1}%
-	\expandafter\def\csname @streetaddress@name\Roman{c@streetaddress}\endcsname{#2}%
-	\expandafter\def\csname @streetaddress@number\Roman{c@streetaddress}\endcsname{#3}%
+	\expandafter\def\csname @streetaddress@type\Roman{c@author}\endcsname{#1}%
+	\expandafter\def\csname @streetaddress@name\Roman{c@author}\endcsname{#2}%
+	\expandafter\def\csname @streetaddress@number\Roman{c@author}\endcsname{#3}%
 }
 
-\newcounter{c@addresscomplement} \setcounter{c@addresscomplement}{0}
 \newcommand{\addresscomplement}[2]{
-	\stepcounter{c@addresscomplement}%
-	\expandafter\def\csname @addresscomplement@type\Roman{c@addresscomplement}\endcsname{#1}%
-	\expandafter\def\csname @addresscomplement@number\Roman{c@addresscomplement}\endcsname{#2}%
+	\expandafter\def\csname @addresscomplement@type\Roman{c@author}\endcsname{#1}%
+	\expandafter\def\csname @addresscomplement@number\Roman{c@author}\endcsname{#2}%
 }
 
-\newcounter{c@addressdistrict} \setcounter{c@addressdistrict}{0}
 \newcommand{\addressdistrict}[1]{
-	\stepcounter{c@addressdistrict}%
-	\expandafter\def\csname @addressdistrict@name\Roman{c@addressdistrict}\endcsname{#1}%
+	\expandafter\def\csname @addressdistrict@name\Roman{c@author}\endcsname{#1}%
 }
 
-\newcounter{c@addresscity} \setcounter{c@addresscity}{0}
 \newcommand{\addresscity}[1]{
-	\stepcounter{c@addresscity}%
-	\expandafter\def\csname @addresscity@name\Roman{c@addresscity}\endcsname{#1}%
+	\expandafter\def\csname @addresscity@name\Roman{c@author}\endcsname{#1}%
 }
 
-\newcounter{c@addressstate} \setcounter{c@addressstate}{0}
 \newcommand{\addressstate}[2]{
-	\stepcounter{c@addressstate}%
-	\expandafter\def\csname @addressstate@name\Roman{c@addressstate}\endcsname{#1}%
-	\expandafter\def\csname @addressstate@acronym\Roman{c@addressstate}\endcsname{#2}%
+	\expandafter\def\csname @addressstate@name\Roman{c@author}\endcsname{#1}%
+	\expandafter\def\csname @addressstate@acronym\Roman{c@author}\endcsname{#2}%
 }
 
-\newcounter{c@addresscode} \setcounter{c@addresscode}{0}
 \newcommand{\addresscode}[1]{
-	\stepcounter{c@addresscode}%
-	\expandafter\def\csname @addresscode\Roman{c@addresscode}\endcsname{#1}%
+	\expandafter\def\csname @addresscode\Roman{c@author}\endcsname{#1}%
 }
 
 \newcommand{\@address}{\@empty}
 
-\newcounter{c@address} \setcounter{c@address}{0}
 \newcommand{\@addaddress}[1]{%
-	\stepcounter{c@address}%
-	\expandafter\def\csname @address\Roman{c@address}\endcsname{#1}%
+	\expandafter\def\csname @address\Roman{c@author}\endcsname{#1}%
 }
 
 
@@ -556,6 +542,7 @@
 	\def\@workcourse{#1}
 }
 
+\def\@workarea{\empty}
 \newcommand{\workarea}[1]{
 	\def\@workarea{#1}
 }
