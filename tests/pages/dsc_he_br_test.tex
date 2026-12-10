@@ -1,13 +1,13 @@
 \documentclass{ita}
 
-\usepackage[brazilian,english]{babel}
+\usepackage[brazilian]{babel}
 \usepackage{lipsum}
 
-\WorkType{esp}
+\WorkType{dsc}
 \SecrecyLevel{reserved}
-\workcourse{Course}
-\workprogram{Program Name}
-\workarea{Program Field}
+\workcourse{Programa de Pós-Graduação}
+\workprogram{Engenharia de Infraestrutura Aeronáutica}
+\workarea{Transporte Aéreo}
 
 % Ltex: enabled=false
 \title{Really long work title to test how the template works}
@@ -16,14 +16,6 @@
 \CDU{Número da CDU}
 
 \author{he}{Fictitious}{Author}
-\streetaddress{Rua}{A street name}{XXX}
-\addresscomplement{Apto.}{YY}
-\addressdistrict{A district name}
-\addresscity{São José dos Campos}
-\addressstate{São Paulo}{SP}
-\addresscode{12345-678}
-
-\author{she}{Fictitious}{Author2}
 \streetaddress{Rua}{A street name}{XXX}
 \addresscomplement{Apto.}{YY}
 \addressdistrict{A district name}
@@ -41,11 +33,6 @@
 \externalmember{he}{prof}{dr}{First External Member}{EXITA}
 \externalmember{she}{prof}{dr}{Second External Member}{EXITA}
 
-
-\subscriber{she}{prof}{dr}{Course Coordinator}{coor}{ITA}
-\subscriber{she}{prof}{dr}{Rector of Extension}{rece}{ITA}
-
-
 \abstract{brazilian}{Resumo \lipsum[1]}
 \abstract{english}{abstract \lipsum[2]}
 
@@ -57,5 +44,5 @@
 \date{2026-07-15}
 
 \begin{document}
-\input{common_structure.tex}
+\input{.default_pages.tex}
 \end{document}
