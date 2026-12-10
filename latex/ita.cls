@@ -650,8 +650,8 @@
 		\newcommand{\document@presentation@international}{~X~}
 	}
 
-	\ifthenelse{\NOT\(\equal{\DocumentType}{quali}\)}{
+	\unless\if@qualifying
 		\pdfbookmark[0]{Folha de Registro do Documento}{bookmark:\thechapter}
 		\makeregisterpage
-	}{}
+	\fi
 }
