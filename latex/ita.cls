@@ -552,16 +552,16 @@
 	\expandafter\def\csname memb\Roman{c@memb}@inst\endcsname{#6}%
 }
 
-\DeclareDocumentCommand{\program}{m m O{@}}{
-	\@ifundefined{#1@#2}{\ClassError{ita}{There is no programm named #1-#2}{Check available programs}}{}
-	\@ifundefined{#1@#2@#3}{\ClassError{ita}{Invalid area for the program #1-#2 - area #3}{
-			Check your program areas. Command usage \\program\{XX\}\{SIGLA\}\{AREA\}
-		}}{}
+\newcommand{\workcourse}[1]{
+	\def\@workcourse{#1}
+}
 
+\newcommand{\workarea}[1]{
+	\def\@workarea{#1}
+}
 
-	\def\@workcourse{\@nameuse{@#1}}
-	\def\@workprogram{\@nameuse{#1@#2}}
-	\def\@workarea{\@nameuse{#1@#2@#3}}
+\newcommand{\workprogram}[1]{
+	\def\@workprogram{#1}
 }
 
 \newcommand{\abstract}[2]{
@@ -621,7 +621,6 @@
 	\@for\ita@lang:=\bbl@loaded\do{%
 		\makeatletter
 		\InputIfFileExists{texts/ita-\ita@lang.def}{}{}%
-		\InputIfFileExists{programs/programs-\ita@lang.def}{}{}%
 		\makeatother
 	}%
 
