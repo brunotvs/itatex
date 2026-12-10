@@ -109,3 +109,48 @@
 }{%
 	\endlist%
 }
+
+\newenvironment{dedication}[1][9cm]{%
+	\clearpage%
+	\thispagestyle{empty}%
+	\cleardoublepage%
+	\if@twocolumn
+		\@restonecoltrue\onecolumn
+	\else
+		\@restonecolfalse\newpage
+	\fi
+	\thispagestyle{empty}%
+	\vspace*{\stretch{3}}
+	\raggedleft\begin{minipage}[c]{#1}
+	\raggedleft
+}{%
+	\end{minipage}
+	\par
+	\vspace{\stretch{1}}
+	\if@restonecol\twocolumn \else \newpage \fi
+	\clearpage
+}
+
+\NewDocumentEnvironment{epigraph}{O{12cm} m}{%
+	\clearpage%
+	\thispagestyle{empty}%
+	\cleardoublepage%
+	\if@twocolumn
+		\@restonecoltrue\onecolumn
+	\else
+		\@restonecolfalse\newpage
+	\fi
+	\thispagestyle{empty}%
+	\vspace*{\stretch{3}}
+	\raggedleft\begin{minipage}[c]{#1}
+	\raggedleft\itshape%
+	``%
+}{%
+	''
+	\end{minipage}\par
+	\raggedleft (#2)
+	\par
+	\vspace{\stretch{1}}
+	\if@restonecol\twocolumn \else \newpage \fi
+	\clearpage
+}
